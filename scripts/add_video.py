@@ -418,7 +418,7 @@ def youtube_info(vid):
         f"https://www.youtube.com/watch?v={vid}", safe="")
     try:
         d = json.loads(fetch(url))
-        return d.get("title", ""), d.get("author_name", "")
+        return d.get("title", ""), d.get("author_name", "").strip()
     except Exception as e:
         raise InputError(f"유튜브에서 영상 정보를 가져오지 못했습니다: `{vid}` ({e}). 비공개·삭제된 영상인지 확인해 주세요.",
                          f"Could not read video info from YouTube: `{vid}` ({e}). Is it private or deleted?")
