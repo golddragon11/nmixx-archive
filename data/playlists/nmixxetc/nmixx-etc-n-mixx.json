@@ -1,8 +1,9 @@
 {
-  "id": "tour-japan-debut",
-  "kind": "tour",
-  "title": "JAPAN DEBUT SHOWCASE ‘N=MIXX’",
-  "channel": "NMIXX",
+  "id": "nmixx-etc-n-mixx",
+  "kind": "nmixxetc",
+  "title": "MIXX 스페셜",
+  "channel": "",
+  "era": "N=MIXX",
   "videos": [
     "a8EJ4qXQOeE",
     "KxanJbZOR6A",

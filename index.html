@@ -58,11 +58,15 @@
       >
       <nav class="nav" id="nav">
         <a href="#/" data-nav="home" data-i18n="nav_home">홈</a>
+        <a href="#/original" data-nav="original" data-i18n="nav_original"
+          >오리지널</a
+        >
         <a href="#/web" data-nav="web" data-i18n="nav_web">웹예능</a>
         <a href="#/tv" data-nav="tv" data-i18n="nav_tv">방송</a>
         <a href="#/stage" data-nav="stage" data-i18n="nav_stage">무대</a>
         <a href="#/live" data-nav="live" data-i18n="nav_live">라이브</a>
         <a href="#/shorts" data-nav="shorts" data-i18n="nav_shorts">쇼츠</a>
+        <a href="#/club" data-nav="club" data-i18n="nav_club">팬클럽</a>
       </nav>
       <label class="search" id="searchBox"
         ><svg
@@ -105,7 +109,8 @@
     <main id="main"></main>
     <footer class="foot">
       <span data-i18n="foot"
-        >영상 저작권은 각 채널과 방송사에 있습니다. by 삐용</span
+        >비공식 팬 사이트이며 수익을 내지 않습니다. 모든 영상과 이미지의 권리는
+        각 채널과 방송사, JYP Entertainment와 NMIXX에 있습니다.</span
       >
     </footer>
     <div class="modal" id="modal" aria-hidden="true">
@@ -172,10 +177,570 @@
       const e = ALBUMS,
         t = PLAYLISTS,
         i = FAN_LIVES,
-        a = TIKTOKS,
-        d = TIKTOK_SERIES,
-        l = (e) => document.querySelector(e),
-        X = (e) =>
+        a = {
+          showcase: { t: "NMIXX JAPAN DEBUT SHOWCASE “N=MIXX”" },
+          tour: {
+            t: "NMIXX 1ST WORLD TOUR 〈EPISODE 1: ZERO FRONTIER〉 IN JAPAN",
+          },
+          answer: {
+            t: "NMIXXのANSWER",
+            tr: {
+              ko: "NMIXX의 ANSWER",
+              en: "NMIXX's ANSWER",
+              zh: "NMIXX的ANSWER",
+              zht: "NMIXX的ANSWER",
+              es: "ANSWER de NMIXX",
+            },
+          },
+          md: {
+            t: "MD撮影現場紹介",
+            tr: {
+              ko: "MD 촬영 현장 소개",
+              en: "MD Photo Shoot Behind the Scenes",
+              zh: "MD拍摄现场介绍",
+              zht: "MD拍攝現場介紹",
+              es: "Detrás de cámaras de la sesión de MD",
+            },
+          },
+          intro: { t: "Introducing NMIXX" },
+          birthday: { t: "Happy Birthday" },
+          oshiete: {
+            t: "NMIXXの『〇〇』を教えて！",
+            tr: {
+              ko: "NMIXX의 『〇〇』를 알려줘!",
+              en: "Tell Us NMIXX's 『〇〇』!",
+              zh: "告诉我们NMIXX的『〇〇』！",
+              zht: "告訴我們NMIXX的『〇〇』！",
+              es: "¡Cuéntanos el 『〇〇』 de NMIXX!",
+            },
+          },
+          quiz: {
+            t: "日本語クイズ",
+            tr: {
+              ko: "일본어 퀴즈",
+              en: "Japanese Quiz",
+              zh: "日语问答",
+              zht: "日語問答",
+              es: "Quiz de japonés",
+            },
+          },
+          goods: {
+            t: "NMIXX OFFICIAL FANCLUB限定 GOODS DESIGN",
+            tr: {
+              ko: "NMIXX OFFICIAL FANCLUB 한정 GOODS DESIGN",
+              en: "NMIXX OFFICIAL FANCLUB Exclusive GOODS DESIGN",
+              zh: "NMIXX OFFICIAL FANCLUB限定 GOODS DESIGN",
+              zht: "NMIXX OFFICIAL FANCLUB限定 GOODS DESIGN",
+              es: "NMIXX OFFICIAL FANCLUB exclusivo GOODS DESIGN",
+            },
+          },
+          open: { t: "NSWER JAPAN OPEN" },
+          etc: {
+            t: "その他",
+            tr: {
+              ko: "기타",
+              en: "Other",
+              zh: "其他",
+              zht: "其他",
+              es: "Otros",
+            },
+          },
+        },
+        d = [
+          {
+            g: "showcase",
+            t: "NMIXX JAPAN DEBUT SHOWCASE “N=MIXX” 東京公演 終演後コメントDAY2",
+            d: "2026-11-09",
+            pc: "455904",
+            m: "455906",
+            tr: {
+              ko: "NMIXX JAPAN DEBUT SHOWCASE “N=MIXX” 도쿄 공연 종료 후 코멘트 DAY2",
+              en: "NMIXX JAPAN DEBUT SHOWCASE “N=MIXX” Tokyo Post-Show Comment DAY2",
+              zh: "NMIXX JAPAN DEBUT SHOWCASE “N=MIXX” 东京公演 演出结束后感言DAY2",
+              zht: "NMIXX JAPAN DEBUT SHOWCASE “N=MIXX” 東京公演 演出結束後感言DAY2",
+              es: "NMIXX JAPAN DEBUT SHOWCASE “N=MIXX” comentario tras el show de Tokio DAY2",
+            },
+          },
+          {
+            g: "answer",
+            t: "NMIXXのANSWER ＜KYUJIN＞",
+            d: "2026-11-08",
+            m: "455741",
+            tr: {
+              ko: "NMIXX의 ANSWER ＜KYUJIN＞",
+              en: "NMIXX's ANSWER ＜KYUJIN＞",
+              zh: "NMIXX的ANSWER ＜KYUJIN＞",
+              zht: "NMIXX的ANSWER ＜KYUJIN＞",
+              es: "ANSWER de NMIXX ＜KYUJIN＞",
+            },
+          },
+          {
+            g: "showcase",
+            t: "NMIXX JAPAN DEBUT SHOWCASE “N=MIXX” 東京公演終演後コメントDAY1",
+            d: "2026-11-07",
+            pc: "455903",
+            m: "455905",
+            tr: {
+              ko: "NMIXX JAPAN DEBUT SHOWCASE “N=MIXX” 도쿄 공연 종료 후 코멘트 DAY1",
+              en: "NMIXX JAPAN DEBUT SHOWCASE “N=MIXX” Tokyo Post-Show Comment DAY1",
+              zh: "NMIXX JAPAN DEBUT SHOWCASE “N=MIXX” 东京公演 演出结束后感言DAY1",
+              zht: "NMIXX JAPAN DEBUT SHOWCASE “N=MIXX” 東京公演 演出結束後感言DAY1",
+              es: "NMIXX JAPAN DEBUT SHOWCASE “N=MIXX” comentario tras el show de Tokio DAY1",
+            },
+          },
+          {
+            g: "showcase",
+            t: "NMIXX JAPAN DEBUT SHOWCASE “N=MIXX” D-Day",
+            d: "2026-11-07",
+            pc: "455252",
+            m: "455253",
+          },
+          {
+            g: "showcase",
+            t: "NMIXX JAPAN DEBUT SHOWCASE “N=MIXX”の見どころをNMIXXが紹介！#3",
+            d: "2026-11-06",
+            pc: "455250",
+            m: "455251",
+            tr: {
+              ko: "NMIXX가 소개하는 NMIXX JAPAN DEBUT SHOWCASE “N=MIXX” 관전 포인트! #3",
+              en: "NMIXX Introduce the Highlights of NMIXX JAPAN DEBUT SHOWCASE “N=MIXX”! #3",
+              zh: "NMIXX介绍NMIXX JAPAN DEBUT SHOWCASE “N=MIXX”的看点！ #3",
+              zht: "NMIXX介紹NMIXX JAPAN DEBUT SHOWCASE “N=MIXX”的看點！ #3",
+              es: "¡NMIXX presenta lo más destacado de NMIXX JAPAN DEBUT SHOWCASE “N=MIXX”! #3",
+            },
+          },
+          {
+            g: "showcase",
+            t: "NMIXX JAPAN DEBUT SHOWCASE “N=MIXX”の見どころをNMIXXが紹介！#2",
+            d: "2026-11-06",
+            pc: "455247",
+            m: "455249",
+            tr: {
+              ko: "NMIXX가 소개하는 NMIXX JAPAN DEBUT SHOWCASE “N=MIXX” 관전 포인트! #2",
+              en: "NMIXX Introduce the Highlights of NMIXX JAPAN DEBUT SHOWCASE “N=MIXX”! #2",
+              zh: "NMIXX介绍NMIXX JAPAN DEBUT SHOWCASE “N=MIXX”的看点！ #2",
+              zht: "NMIXX介紹NMIXX JAPAN DEBUT SHOWCASE “N=MIXX”的看點！ #2",
+              es: "¡NMIXX presenta lo más destacado de NMIXX JAPAN DEBUT SHOWCASE “N=MIXX”! #2",
+            },
+          },
+          {
+            g: "showcase",
+            t: "NMIXX JAPAN DEBUT SHOWCASE “N=MIXX”の見どころをNMIXXが紹介！",
+            d: "2026-11-06",
+            pc: "455244",
+            m: "455245",
+            tr: {
+              ko: "NMIXX가 소개하는 NMIXX JAPAN DEBUT SHOWCASE “N=MIXX” 관전 포인트!",
+              en: "NMIXX Introduce the Highlights of NMIXX JAPAN DEBUT SHOWCASE “N=MIXX”!",
+              zh: "NMIXX介绍NMIXX JAPAN DEBUT SHOWCASE “N=MIXX”的看点！",
+              zht: "NMIXX介紹NMIXX JAPAN DEBUT SHOWCASE “N=MIXX”的看點！",
+              es: "¡NMIXX presenta lo más destacado de NMIXX JAPAN DEBUT SHOWCASE “N=MIXX”!",
+            },
+          },
+          {
+            g: "answer",
+            t: "NMIXXのANSWER ＜JIWOO＞",
+            d: "2026-11-02",
+            m: "455521",
+            tr: {
+              ko: "NMIXX의 ANSWER ＜JIWOO＞",
+              en: "NMIXX's ANSWER ＜JIWOO＞",
+              zh: "NMIXX的ANSWER ＜JIWOO＞",
+              zht: "NMIXX的ANSWER ＜JIWOO＞",
+              es: "ANSWER de NMIXX ＜JIWOO＞",
+            },
+          },
+          {
+            g: "md",
+            t: "MD撮影現場紹介＜KYUJIN＞",
+            d: "2026-10-30",
+            pc: "455264",
+            tr: {
+              ko: "MD 촬영 현장 소개 ＜KYUJIN＞",
+              en: "MD Photo Shoot Behind the Scenes ＜KYUJIN＞",
+              zh: "MD拍摄现场介绍＜KYUJIN＞",
+              zht: "MD拍攝現場介紹＜KYUJIN＞",
+              es: "Detrás de cámaras de la sesión de MD ＜KYUJIN＞",
+            },
+          },
+          {
+            g: "answer",
+            t: "NMIXXのANSWER ＜BAE＞",
+            d: "2026-10-21",
+            m: "455165",
+            tr: {
+              ko: "NMIXX의 ANSWER ＜BAE＞",
+              en: "NMIXX's ANSWER ＜BAE＞",
+              zh: "NMIXX的ANSWER ＜BAE＞",
+              zht: "NMIXX的ANSWER ＜BAE＞",
+              es: "ANSWER de NMIXX ＜BAE＞",
+            },
+          },
+          {
+            g: "birthday",
+            t: "「Happy Birthday LILY」",
+            d: "2026-10-17",
+            pc: "453709",
+          },
+          {
+            g: "md",
+            t: "MD撮影現場紹介＜JIWOO＞",
+            d: "2026-10-15",
+            pc: "454690",
+            tr: {
+              ko: "MD 촬영 현장 소개 ＜JIWOO＞",
+              en: "MD Photo Shoot Behind the Scenes ＜JIWOO＞",
+              zh: "MD拍摄现场介绍＜JIWOO＞",
+              zht: "MD拍攝現場介紹＜JIWOO＞",
+              es: "Detrás de cámaras de la sesión de MD ＜JIWOO＞",
+            },
+          },
+          {
+            g: "answer",
+            t: "NMIXXのANSWER ＜SULLYOON＞",
+            d: "2026-10-13",
+            m: "454749",
+            tr: {
+              ko: "NMIXX의 ANSWER ＜SULLYOON＞",
+              en: "NMIXX's ANSWER ＜SULLYOON＞",
+              zh: "NMIXX的ANSWER ＜SULLYOON＞",
+              zht: "NMIXX的ANSWER ＜SULLYOON＞",
+              es: "ANSWER de NMIXX ＜SULLYOON＞",
+            },
+          },
+          {
+            g: "answer",
+            t: "NMIXXのANSWER ＜HAEWON＞",
+            d: "2026-10-05",
+            m: "454476",
+            tr: {
+              ko: "NMIXX의 ANSWER ＜HAEWON＞",
+              en: "NMIXX's ANSWER ＜HAEWON＞",
+              zh: "NMIXX的ANSWER ＜HAEWON＞",
+              zht: "NMIXX的ANSWER ＜HAEWON＞",
+              es: "ANSWER de NMIXX ＜HAEWON＞",
+            },
+          },
+          {
+            g: "md",
+            t: "MD撮影現場紹介＜BAE＞",
+            d: "2026-09-27",
+            pc: "453724",
+            tr: {
+              ko: "MD 촬영 현장 소개 ＜BAE＞",
+              en: "MD Photo Shoot Behind the Scenes ＜BAE＞",
+              zh: "MD拍摄现场介绍＜BAE＞",
+              zht: "MD拍攝現場介紹＜BAE＞",
+              es: "Detrás de cámaras de la sesión de MD ＜BAE＞",
+            },
+          },
+          {
+            g: "answer",
+            t: "NMIXXのANSWER ＜LILY＞",
+            d: "2026-09-17",
+            m: "453931",
+            tr: {
+              ko: "NMIXX의 ANSWER ＜LILY＞",
+              en: "NMIXX's ANSWER ＜LILY＞",
+              zh: "NMIXX的ANSWER ＜LILY＞",
+              zht: "NMIXX的ANSWER ＜LILY＞",
+              es: "ANSWER de NMIXX ＜LILY＞",
+            },
+          },
+          {
+            g: "md",
+            t: "MD撮影現場紹介＜SULLYOON＞",
+            d: "2026-09-14",
+            pc: "453336",
+            tr: {
+              ko: "MD 촬영 현장 소개 ＜SULLYOON＞",
+              en: "MD Photo Shoot Behind the Scenes ＜SULLYOON＞",
+              zh: "MD拍摄现场介绍＜SULLYOON＞",
+              zht: "MD拍攝現場介紹＜SULLYOON＞",
+              es: "Detrás de cámaras de la sesión de MD ＜SULLYOON＞",
+            },
+          },
+          {
+            g: "md",
+            t: "MD撮影現場紹介＜HAEWON＞",
+            d: "2026-08-28",
+            pc: "453107",
+            tr: {
+              ko: "MD 촬영 현장 소개 ＜HAEWON＞",
+              en: "MD Photo Shoot Behind the Scenes ＜HAEWON＞",
+              zh: "MD拍摄现场介绍＜HAEWON＞",
+              zht: "MD拍攝現場介紹＜HAEWON＞",
+              es: "Detrás de cámaras de la sesión de MD ＜HAEWON＞",
+            },
+          },
+          {
+            g: "md",
+            t: "MD撮影現場紹介＜LILY＞",
+            d: "2026-08-18",
+            pc: "452586",
+            tr: {
+              ko: "MD 촬영 현장 소개 ＜LILY＞",
+              en: "MD Photo Shoot Behind the Scenes ＜LILY＞",
+              zh: "MD拍摄现场介绍＜LILY＞",
+              zht: "MD拍攝現場介紹＜LILY＞",
+              es: "Detrás de cámaras de la sesión de MD ＜LILY＞",
+            },
+          },
+          {
+            g: "tour",
+            t: "NMIXX 1ST WORLD TOUR 〈EPISODE 1: ZERO FRONTIER〉 IN JAPAN 終演後コメントDAY2",
+            d: "2026-08-09",
+            pc: "452771",
+            m: "452770",
+            tr: {
+              ko: "NMIXX 1ST WORLD TOUR 〈EPISODE 1: ZERO FRONTIER〉 IN JAPAN 공연 종료 후 코멘트 DAY2",
+              en: "NMIXX 1ST WORLD TOUR 〈EPISODE 1: ZERO FRONTIER〉 IN JAPAN Post-Show Comment DAY2",
+              zh: "NMIXX 1ST WORLD TOUR 〈EPISODE 1: ZERO FRONTIER〉 IN JAPAN 演出结束后感言DAY2",
+              zht: "NMIXX 1ST WORLD TOUR 〈EPISODE 1: ZERO FRONTIER〉 IN JAPAN 演出結束後感言DAY2",
+              es: "NMIXX 1ST WORLD TOUR 〈EPISODE 1: ZERO FRONTIER〉 IN JAPAN comentario tras el show DAY2",
+            },
+          },
+          {
+            g: "tour",
+            t: "NMIXX 1ST WORLD TOUR 〈EPISODE 1: ZERO FRONTIER〉 IN JAPAN 終演後コメントDAY1",
+            d: "2026-08-08",
+            pc: "452764",
+            m: "452765",
+            tr: {
+              ko: "NMIXX 1ST WORLD TOUR 〈EPISODE 1: ZERO FRONTIER〉 IN JAPAN 공연 종료 후 코멘트 DAY1",
+              en: "NMIXX 1ST WORLD TOUR 〈EPISODE 1: ZERO FRONTIER〉 IN JAPAN Post-Show Comment DAY1",
+              zh: "NMIXX 1ST WORLD TOUR 〈EPISODE 1: ZERO FRONTIER〉 IN JAPAN 演出结束后感言DAY1",
+              zht: "NMIXX 1ST WORLD TOUR 〈EPISODE 1: ZERO FRONTIER〉 IN JAPAN 演出結束後感言DAY1",
+              es: "NMIXX 1ST WORLD TOUR 〈EPISODE 1: ZERO FRONTIER〉 IN JAPAN comentario tras el show DAY1",
+            },
+          },
+          {
+            g: "tour",
+            t: "NMIXX 1ST WORLD TOUR 〈EPISODE 1: ZERO FRONTIER〉 IN JAPAN COUNDOWN MOVIE D-Day",
+            d: "2026-08-08",
+            pc: "451962",
+            m: "451961",
+          },
+          {
+            g: "tour",
+            t: "NMIXX 1ST WORLD TOUR 〈EPISODE 1: ZERO FRONTIER〉 IN JAPAN COUNDOWN MOVIE D-1",
+            d: "2026-08-07",
+            pc: "451963",
+            m: "451539",
+          },
+          {
+            g: "tour",
+            t: "NMIXX 1ST WORLD TOUR 〈EPISODE 1: ZERO FRONTIER〉 IN JAPAN COUNDOWN MOVIE D-2",
+            d: "2026-08-06",
+            pc: "451964",
+            m: "451538",
+          },
+          {
+            g: "tour",
+            t: "NMIXX 1ST WORLD TOUR 〈EPISODE 1: ZERO FRONTIER〉 IN JAPAN COUNDOWN MOVIE D-3",
+            d: "2026-08-05",
+            pc: "451965",
+            m: "451537",
+          },
+          {
+            g: "tour",
+            t: "NMIXX 1ST WORLD TOUR 〈EPISODE 1: ZERO FRONTIER〉 IN JAPAN COUNDOWN MOVIE D-4",
+            d: "2026-08-04",
+            pc: "451966",
+            m: "451536",
+          },
+          {
+            g: "tour",
+            t: "NMIXX 1ST WORLD TOUR 〈EPISODE 1: ZERO FRONTIER〉 IN JAPAN COUNDOWN MOVIE D-5",
+            d: "2026-08-03",
+            pc: "451967",
+            m: "451535",
+          },
+          {
+            g: "tour",
+            t: "NMIXX 1ST WORLD TOUR 〈EPISODE 1: ZERO FRONTIER〉 IN JAPAN COUNDOWN MOVIE D-6",
+            d: "2026-08-02",
+            pc: "451968",
+            m: "451534",
+          },
+          {
+            g: "quiz",
+            t: "日本語クイズ#2",
+            d: "2026-07-31",
+            m: "452270",
+            tr: {
+              ko: "일본어 퀴즈 #2",
+              en: "Japanese Quiz #2",
+              zh: "日语问答#2",
+              zht: "日語問答#2",
+              es: "Quiz de japonés #2",
+            },
+          },
+          {
+            g: "oshiete",
+            t: "NMIXXの『next』を教えて！",
+            d: "2026-07-15",
+            pc: "452020",
+            tr: {
+              ko: "NMIXX의 『next』를 알려줘!",
+              en: "Tell Us NMIXX's 『next』!",
+              zh: "告诉我们NMIXX的『next』！",
+              zht: "告訴我們NMIXX的『next』！",
+              es: "¡Cuéntanos el 『next』 de NMIXX!",
+            },
+          },
+          {
+            g: "quiz",
+            t: "日本語クイズ#1",
+            d: "2026-07-10",
+            m: "451828",
+            tr: {
+              ko: "일본어 퀴즈 #1",
+              en: "Japanese Quiz #1",
+              zh: "日语问答#1",
+              zht: "日語問答#1",
+              es: "Quiz de japonés #1",
+            },
+          },
+          {
+            g: "intro",
+            t: "「Introducing KYUJIN」",
+            d: "2026-06-29",
+            m: "450918",
+          },
+          {
+            g: "oshiete",
+            t: "NMIXXの『new』を教えて！",
+            d: "2026-06-26",
+            pc: "451289",
+            tr: {
+              ko: "NMIXX의 『new』를 알려줘!",
+              en: "Tell Us NMIXX's 『new』!",
+              zh: "告诉我们NMIXX的『new』！",
+              zht: "告訴我們NMIXX的『new』！",
+              es: "¡Cuéntanos el 『new』 de NMIXX!",
+            },
+          },
+          {
+            g: "intro",
+            t: "「Introducing JIWOO」",
+            d: "2026-06-17",
+            m: "450916",
+          },
+          {
+            g: "goods",
+            t: "NMIXX OFFICIAL FANCLUB限定 GOODS DESIGN ＜後編＞",
+            d: "2026-06-15",
+            pc: "450920",
+            tr: {
+              ko: "NMIXX OFFICIAL FANCLUB 한정 GOODS DESIGN ＜후편＞",
+              en: "NMIXX OFFICIAL FANCLUB Exclusive GOODS DESIGN ＜Part 2＞",
+              zh: "NMIXX OFFICIAL FANCLUB限定 GOODS DESIGN ＜后篇＞",
+              zht: "NMIXX OFFICIAL FANCLUB限定 GOODS DESIGN ＜後篇＞",
+              es: "NMIXX OFFICIAL FANCLUB exclusivo GOODS DESIGN ＜2.ª parte＞",
+            },
+          },
+          {
+            g: "oshiete",
+            t: "NMIXXの『now』を教えて！",
+            d: "2026-06-12",
+            pc: "450908",
+            tr: {
+              ko: "NMIXX의 『now』를 알려줘!",
+              en: "Tell Us NMIXX's 『now』!",
+              zh: "告诉我们NMIXX的『now』！",
+              zht: "告訴我們NMIXX的『now』！",
+              es: "¡Cuéntanos el 『now』 de NMIXX!",
+            },
+          },
+          {
+            g: "intro",
+            t: "「Introducing BAE」",
+            d: "2026-06-03",
+            m: "450581",
+          },
+          {
+            g: "goods",
+            t: "NMIXX OFFICIAL FANCLUB限定 GOODS DESIGN ＜前編＞",
+            d: "2026-06-01",
+            pc: "450524",
+            tr: {
+              ko: "NMIXX OFFICIAL FANCLUB 한정 GOODS DESIGN ＜전편＞",
+              en: "NMIXX OFFICIAL FANCLUB Exclusive GOODS DESIGN ＜Part 1＞",
+              zh: "NMIXX OFFICIAL FANCLUB限定 GOODS DESIGN ＜前篇＞",
+              zht: "NMIXX OFFICIAL FANCLUB限定 GOODS DESIGN ＜前篇＞",
+              es: "NMIXX OFFICIAL FANCLUB exclusivo GOODS DESIGN ＜1.ª parte＞",
+            },
+          },
+          {
+            g: "birthday",
+            t: "「Happy Birthday KYUJIN」",
+            d: "2026-05-26",
+            pc: "450173",
+          },
+          {
+            g: "intro",
+            t: "「Introducing SULLYOON」",
+            d: "2026-05-18",
+            m: "449922",
+          },
+          {
+            g: "open",
+            t: "NSWER JAPAN Pre-Opening Party",
+            d: "2026-05-14",
+            pc: "449858",
+          },
+          {
+            g: "intro",
+            t: "「Introducing HAEWON」",
+            d: "2026-05-08",
+            m: "449676",
+          },
+          {
+            g: "birthday",
+            t: "「Happy Birthday JIWOO」",
+            d: "2026-04-13",
+            pc: "448744",
+          },
+          {
+            g: "intro",
+            t: "「Introducing LILY」",
+            d: "2026-04-10",
+            m: "448330",
+          },
+          {
+            g: "open",
+            t: "NMIXX OFFICIAL FANCLUB NSWER JAPAN MOBILE プレオープンコメント",
+            d: "2026-03-04",
+            m: "447086",
+            sub: "※どなたでも視聴可能",
+            tr: {
+              ko: "NMIXX OFFICIAL FANCLUB NSWER JAPAN MOBILE 프리오픈 코멘트",
+              en: "NMIXX OFFICIAL FANCLUB NSWER JAPAN MOBILE Pre-Opening Comment",
+              zh: "NMIXX OFFICIAL FANCLUB NSWER JAPAN MOBILE 预开放感言",
+              zht: "NMIXX OFFICIAL FANCLUB NSWER JAPAN MOBILE 預開放感言",
+              es: "NMIXX OFFICIAL FANCLUB NSWER JAPAN MOBILE comentario de preapertura",
+            },
+          },
+          {
+            g: "open",
+            t: "NMIXX OFFICIAL FANCLUB NSWER JAPAN プレオープンコメント",
+            d: "2026-03-04",
+            pc: "446512",
+            sub: "※どなたでも視聴可能",
+            tr: {
+              ko: "NMIXX OFFICIAL FANCLUB NSWER JAPAN 프리오픈 코멘트",
+              en: "NMIXX OFFICIAL FANCLUB NSWER JAPAN Pre-Opening Comment",
+              zh: "NMIXX OFFICIAL FANCLUB NSWER JAPAN 预开放感言",
+              zht: "NMIXX OFFICIAL FANCLUB NSWER JAPAN 預開放感言",
+              es: "NMIXX OFFICIAL FANCLUB NSWER JAPAN comentario de preapertura",
+            },
+          },
+        ],
+        l = TIKTOKS,
+        X = TIKTOK_SERIES,
+        I = (e) => document.querySelector(e),
+        n = (e) =>
           String(e ?? "").replace(
             /[&<>"']/g,
             (e) =>
@@ -187,27 +752,27 @@
                 "'": "&#39;",
               })[e],
           ),
-        I = (e) => (e ? e.replace(/-/g, ".") : ""),
-        n = (e, t = "mqdefault") => `https://i.ytimg.com/vi/${e}/${t}.jpg`,
-        M = (e) =>
+        N = (e) => (e ? e.replace(/-/g, ".") : ""),
+        M = (e, t = "mqdefault") => `https://i.ytimg.com/vi/${e}/${t}.jpg`,
+        o = (e) =>
           e.eps?.length ? e.eps.map((e) => e.date).sort()[0] : e.date || "",
-        N = (e) =>
+        O = (e) =>
           e.eps?.length
             ? e.eps
                 .map((e) => e.date)
                 .sort()
                 .at(-1)
             : e.date || "",
-        o =
+        c =
           "data:image/svg+xml," +
           encodeURIComponent(
             '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 160"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b1b24"/><stop offset="1" stop-color="#0b0b10"/></linearGradient></defs><rect width="90" height="160" fill="url(#g)"/><g transform="translate(27 62) scale(1.5)"><path fill="#25f4ee" d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z" transform="translate(-.6 -.6)"/><path fill="#fe2c55" d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z" transform="translate(.6 .6)"/><path fill="#fff" d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/></g></svg>',
           ),
-        O = (e, t) => e.img || (e.tt ? o : n(e.id, t)),
-        c = (e) =>
+        s = (e, t) => e.img || (e.ntag ? "" : e.tt ? c : M(e.id, t)),
+        h = (e) =>
           e.link || (e.x ? `https://www.youtube.com/watch?v=${e.id}` : ""),
-        s = (e) => !e.link && !e.tt,
-        h = (e) => {
+        r = (e) => !e.link && !e.tt,
+        S = (e) => {
           if (!e.eps?.length) return null;
           if (e.coverFirst) return e.eps[0];
           const t = e.eps.filter((e) => e.link && e.img);
@@ -215,17 +780,17 @@
           const i = e.eps[e.eps.length - 1];
           return (i.v && e.eps.find((e) => e.date === i.date && !e.v)) || i;
         },
-        r = (e, t) => e.poster || (h(e) ? O(h(e), t) : ""),
-        S = {},
-        E = (e) =>
+        E = (e, t) => e.poster || (S(e) ? s(S(e), t) : ""),
+        K = {},
+        C = (e) =>
           t.find((t) => t.id === e) ||
-          S[e] ||
+          K[e] ||
           (String(e).startsWith("era:")
-            ? K(e.slice(4).replace(/:s$/, ""), e.endsWith(":s"))
+            ? A(e.slice(4).replace(/:s$/, ""), e.endsWith(":s"))
             : void 0);
-      function K(e, i) {
+      function A(e, i) {
         const a = "era:" + e + (i ? ":s" : "");
-        if (S[a]) return S[a];
+        if (K[a]) return K[a];
         const d = ["stageall", "mv", "nmixxetc", ...(i ? ["shorts"] : [])],
           l = [];
         return (
@@ -238,12 +803,12 @@
               t.eps.forEach((i) => {
                 var a;
                 ((a = i.date),
-                  ("데뷔 전" === e ? a && !q(a) : q(a) === e) &&
+                  ("데뷔 전" === e ? a && !Xe(a) : Xe(a) === e) &&
                     l.push({ ...i, from: t.id }));
               }),
             ),
           l.sort((e, t) => e.date.localeCompare(t.date)),
-          (S[a] = {
+          (K[a] = {
             id: a,
             kind: "eralist",
             era: e,
@@ -253,7 +818,7 @@
           })
         );
       }
-      const C = {
+      const L = {
           ko: {
             nav_home: "홈",
             nav_web: "웹예능",
@@ -261,12 +826,27 @@
             nav_stage: "무대",
             nav_live: "라이브",
             nav_shorts: "쇼츠",
-            foot: "영상 저작권은 각 채널과 방송사에 있습니다. by 삐용",
+            nav_original: "오리지널",
+            clubLinkOnly:
+              "영상은 링크로만 제공하며, 팬클럽 회원만 볼 수 있습니다",
+            clubLinkOnlySub:
+              "이 사이트는 영상을 저장하거나 재생하지 않습니다. 공식 사이트(팬즈, NSWER JAPAN)로 가는 링크만 모아 두었습니다.",
+            nav_club: "팬클럽",
+            kind_nswer: "NSWER JAPAN",
+            clubDesc:
+              "팬클럽 회원만 볼 수 있는 영상입니다. 누르면 각 팬클럽 사이트로 이동합니다.",
+            nswerSub: "일본 공식 팬클럽, 사이트로 이동",
+            nswerDesc:
+              "NMIXX 일본 공식 팬클럽 NSWER JAPAN의 회원 전용 영상입니다. 누르면 팬클럽 사이트로 이동하며, 회원만 볼 수 있습니다. 공통은 PC 사이트와 모바일 사이트에 모두 올라온 영상입니다.",
+            ntag_both: "공통",
+            ntag_pc: "PC",
+            ntag_m: "모바일",
+            foot: "비공식 팬 사이트이며 수익을 내지 않습니다. 모든 영상과 이미지의 권리는 각 채널과 방송사, JYP Entertainment와 NMIXX에 있습니다.",
             soundOn: "소리 켜기",
             introReplay: "인트로 다시 보기",
             soundOff: "소리 끄기",
             introSkip: "인트로 건너뛰기 ›",
-            kind_tour: "투어·콘서트",
+            kind_tour: "투어, 콘서트",
             kind_guest: "웹예능 출연",
             kind_tv: "방송",
             kind_live: "라이브",
@@ -276,12 +856,12 @@
             kind_stageall: "음악방송",
             kind_stagex: "무대 비하인드",
             kind_shorts: "쇼츠",
-            kind_mv: "MV·퍼포먼스",
+            kind_mv: "MV, 퍼포먼스",
             kind_nmixxetc: "MIXX 스페셜",
             sample: "예시",
             fansClub: "팬클럽",
             fansGen: (e) => `NSWER ${e}기`,
-            fansTitle: (e) => `팬즈 라이브 · ${e}`,
+            fansTitle: (e) => `팬즈 라이브 (${e})`,
             diaryTitle: (e) => `라이브 다이어리 ${e}`,
             nVideos: (e) => `${e}개 영상`,
             nLives: (e) => `${e}개 라이브`,
@@ -297,13 +877,13 @@
             clipPlay: "클립 이어보기",
             continue: "이어서 보기",
             recentRow: "새로 업데이트된 재생목록",
-            recentSub: "최근 7일 · 최신순",
+            recentSub: "최근 7일, 최신순",
             newEps: (e) => `새 영상 ${e}개`,
-            stagexSub: "레코딩·스테이지 연습 · 최신순",
+            stagexSub: "레코딩, 스테이지 연습, 최신순",
             origSub: "엔믹스 채널 시리즈",
             liveSeries: "라이브 시리즈",
             diaryRow: "연도별 라이브",
-            fansSub: "팬클럽 전용 · 팬즈로 이동",
+            fansSub: "팬클럽 전용, 팬즈로 이동",
             eraRow: (e) => `${e} 활동`,
             preDebut: "데뷔 전",
             webOrig: "엔믹스 오리지널",
@@ -313,7 +893,7 @@
             webGuestDesc:
               "다른 채널에 출연한 영상입니다. 최근 업데이트순입니다.",
             stageDesc:
-              "음악방송·직캠과 공식 MV·퍼포먼스를 활동기별로 모았습니다.",
+              "음악방송과 직캠, 공식 MV와 퍼포먼스를 활동기별로 모았습니다.",
             stab_all: "활동별 모아보기",
             stab_inkigayo: "인기가요",
             stab_musiccore: "음악중심",
@@ -325,11 +905,11 @@
             stab_limo: "리무진서비스",
             stab_vina: "비냐델마르",
             stab_univ: "대학축제",
-            stab_awards: "연말·시상식",
+            stab_awards: "연말, 시상식",
             stab_etc: "그 외 무대",
-            stab_mv: "MV·퍼포먼스",
-            prog_etc: "그 외 무대·라이브",
-            stageAllSec: "음악방송 · 전체",
+            stab_mv: "MV, 퍼포먼스",
+            prog_etc: "그 외 무대, 라이브",
+            stageAllSec: "음악방송 전체",
             secStage: "무대",
             secFancam: "직캠",
             noStage: "무대 영상이 없습니다.",
@@ -346,14 +926,14 @@
             ttTap:
               "아이폰에서는 소리가 꺼진 채로 재생돼요. 영상의 소리 버튼을 누르면 소리가 나요.",
             tvDesc:
-              "다시보기는 웨이브·티빙·넷플릭스로 연결되고, 유튜브 클립은 여기서 이어서 볼 수 있습니다.",
+              "다시보기는 웨이브, 티빙, 넷플릭스로 연결되고, 유튜브 클립은 여기서 이어서 볼 수 있습니다.",
             tvEmpty: "아직 등록된 방송이 없습니다.",
             liveDesc:
               "유튜브 라이브는 여기서 이어서 보고, 팬즈 라이브는 누르면 팬즈 앱(웹)으로 이동합니다.",
             liveEmpty: "아직 등록된 라이브가 없습니다.",
             seriesEmpty: "아직 등록된 시리즈가 없습니다.",
             yearLive: (e) => `${e} 라이브`,
-            yearLiveSub: (e) => `${e}개 · 최신순`,
+            yearLiveSub: (e) => `${e}개, 최신순`,
             close: "닫기",
             ytTip: "지금 목록 순서대로 유튜브에서 이어서 재생",
             noLink: "다시보기 링크 준비 중",
@@ -365,7 +945,7 @@
             tipOld: "지금: 오래된순 (누르면 최신순)",
             back: "뒤로",
             upNext: "다음 화",
-            upNextIn: (e) => `다음 화 · ${e}초 후 재생`,
+            upNextIn: (e) => `다음 화, ${e}초 후 재생`,
             playNow: "지금 재생",
             cancel: "취소",
             prevEp: "이전 화",
@@ -379,7 +959,7 @@
               "파일을 직접 열면 유튜브가 재생을 막습니다. 웹에 올린 https:// 주소(또는 로컬 서버)로 열어 주세요.",
             lastVideo: "마지막 영상입니다.",
             searchPh: "제목 검색",
-            searchRes: (e) => `‘${e.q}’ 검색 결과 · ${e.n}개`,
+            searchRes: (e) => `‘${e.q}’ 검색 결과 ${e.n}개`,
             noResults: "검색 결과가 없습니다.",
             inclShorts: "쇼츠 포함",
             univNote:
@@ -392,7 +972,22 @@
             nav_stage: "ステージ",
             nav_live: "ライブ",
             nav_shorts: "ショート",
-            foot: "動画の著作権は各チャンネル・放送局にあります。by 삐용",
+            nav_original: "オリジナル",
+            clubLinkOnly:
+              "動画はリンクのみのご案内で、ファンクラブ会員のみ視聴できます",
+            clubLinkOnlySub:
+              "このサイトは動画を保存・再生しません。公式サイト(FANS、NSWER JAPAN)へのリンクだけをまとめています。",
+            nav_club: "ファンクラブ",
+            kind_nswer: "NSWER JAPAN",
+            clubDesc:
+              "ファンクラブ会員限定の動画です。タップすると各ファンクラブサイトへ移動します。",
+            nswerSub: "日本オフィシャルファンクラブ、サイトへ移動",
+            nswerDesc:
+              "NMIXX日本オフィシャルファンクラブ「NSWER JAPAN」の会員限定動画です。タップするとファンクラブサイトで開き、会員のみ視聴できます。「共通」はPCサイトとモバイルサイトの両方にある動画です。",
+            ntag_both: "共通",
+            ntag_pc: "PC",
+            ntag_m: "モバイル",
+            foot: "非公式のファンサイトで、収益は得ていません。すべての動画と画像の権利は各チャンネルと放送局、JYP EntertainmentとNMIXXに帰属します。",
             soundOn: "音を出す",
             introReplay: "イントロをもう一度見る",
             soundOff: "ミュート",
@@ -412,7 +1007,7 @@
             sample: "サンプル",
             fansClub: "ファンクラブ",
             fansGen: (e) => `NSWER ${e}期`,
-            fansTitle: (e) => `FANSライブ · ${e}`,
+            fansTitle: (e) => `FANSライブ (${e})`,
             diaryTitle: (e) => `ライブダイアリー ${e}`,
             nVideos: (e) => `${e}本の動画`,
             nLives: (e) => `${e}本のライブ`,
@@ -429,13 +1024,13 @@
             clipPlay: "クリップを連続再生",
             continue: "視聴中",
             recentRow: "最近更新されたプレイリスト",
-            recentSub: "直近7日 · 新しい順",
+            recentSub: "直近7日、新しい順",
             newEps: (e) => `新着 ${e}本`,
-            stagexSub: "レコーディング・ステージ練習 · 新しい順",
+            stagexSub: "レコーディング・ステージ練習、新しい順",
             origSub: "NMIXXチャンネルのシリーズ",
             liveSeries: "ライブシリーズ",
             diaryRow: "年別ライブ",
-            fansSub: "ファンクラブ限定 · FANSへ移動",
+            fansSub: "ファンクラブ限定、FANSへ移動",
             eraRow: (e) => `${e} 活動期`,
             preDebut: "デビュー前",
             webOrig: "NMIXXオリジナル",
@@ -461,7 +1056,7 @@
             stab_etc: "その他のステージ",
             stab_mv: "MV・パフォーマンス",
             prog_etc: "その他のステージ・ライブ",
-            stageAllSec: "音楽番組 · すべて",
+            stageAllSec: "音楽番組すべて",
             secStage: "ステージ",
             secFancam: "直カム",
             noStage: "ステージ映像はありません。",
@@ -486,7 +1081,7 @@
             liveEmpty: "まだライブはありません。",
             seriesEmpty: "まだシリーズはありません。",
             yearLive: (e) => `${e}年のライブ`,
-            yearLiveSub: (e) => `${e}本 · 新しい順`,
+            yearLiveSub: (e) => `${e}本、新しい順`,
             close: "閉じる",
             ytTip: "今の並び順のままYouTubeで連続再生",
             noLink: "配信リンク準備中",
@@ -498,7 +1093,7 @@
             tipOld: "現在: 古い順(クリックで新しい順)",
             back: "戻る",
             upNext: "次のエピソード",
-            upNextIn: (e) => `次のエピソード · ${e}秒後に再生`,
+            upNextIn: (e) => `次のエピソード、${e}秒後に再生`,
             playNow: "今すぐ再生",
             cancel: "キャンセル",
             prevEp: "前のエピソード",
@@ -512,7 +1107,7 @@
               "ファイルを直接開くとYouTubeが再生をブロックします。Webに公開したhttps://のアドレス(またはローカルサーバー)で開いてください。",
             lastVideo: "最後の動画です。",
             searchPh: "タイトル検索",
-            searchRes: (e) => `「${e.q}」の検索結果 · ${e.n}件`,
+            searchRes: (e) => `「${e.q}」の検索結果 ${e.n}件`,
             noResults: "検索結果はありません。",
             inclShorts: "ショートを含む",
             univNote:
@@ -535,7 +1130,7 @@
               "tour-zero-frontier":
                 "NMIXX初のワールドツアー「EPISODE 1: ZERO FRONTIER」の映像まとめです。",
               "orig-nmixx-documentary-69cb89":
-                "‘THE FIRST NOTE’ · ‘NONSTOP TO THE TOP’ · ‘FOR EVERY ANSWER’ — NMIXXのドキュメンタリー3部作です。",
+                "‘THE FIRST NOTE’、‘NONSTOP TO THE TOP’、‘FOR EVERY ANSWER’ — NMIXXのドキュメンタリー3部作です。",
               diary: (e) =>
                 `${e}年のライブまとめです。` +
                 ("2022" === e ? "V LIVE時代のライブです。" : ""),
@@ -550,12 +1145,26 @@
             nav_stage: "舞台",
             nav_live: "直播",
             nav_shorts: "短视频",
-            foot: "视频版权归各频道及电视台所有。by 삐용",
+            nav_original: "原创",
+            clubLinkOnly: "视频仅以链接形式提供，仅限粉丝俱乐部会员观看",
+            clubLinkOnlySub:
+              "本站不保存也不播放视频，只整理了前往官方网站(FANS、NSWER JAPAN)的链接。",
+            nav_club: "粉丝俱乐部",
+            kind_nswer: "NSWER JAPAN",
+            clubDesc:
+              "仅限粉丝俱乐部会员观看的视频。点击后跳转到各粉丝俱乐部网站。",
+            nswerSub: "日本官方粉丝俱乐部，跳转网站",
+            nswerDesc:
+              "NMIXX日本官方粉丝俱乐部 NSWER JAPAN 的会员专属视频。点击后在粉丝俱乐部网站中打开，仅限会员观看。“通用”表示PC网站和手机网站都有的视频。",
+            ntag_both: "通用",
+            ntag_pc: "PC",
+            ntag_m: "手机",
+            foot: "本网站为非官方粉丝网站，不以营利为目的。所有视频和图片的版权归各频道、电视台及JYP Entertainment与NMIXX所有。",
             soundOn: "打开声音",
             introReplay: "重看片头",
             soundOff: "关闭声音",
             introSkip: "跳过片头 ›",
-            kind_tour: "巡演·演唱会",
+            kind_tour: "巡演、演唱会",
             kind_guest: "网综出演",
             kind_tv: "电视节目",
             kind_live: "直播",
@@ -565,12 +1174,12 @@
             kind_stageall: "音乐节目",
             kind_stagex: "舞台幕后",
             kind_shorts: "短视频",
-            kind_mv: "MV·表演",
+            kind_mv: "MV和表演",
             kind_nmixxetc: "MIXX特辑",
             sample: "示例",
             fansClub: "粉丝俱乐部",
             fansGen: (e) => `NSWER ${e}期`,
-            fansTitle: (e) => `FANS直播 · ${e}`,
+            fansTitle: (e) => `FANS直播（${e}）`,
             diaryTitle: (e) => `直播日记 ${e}`,
             nVideos: (e) => `${e}个视频`,
             nLives: (e) => `${e}场直播`,
@@ -586,20 +1195,20 @@
             clipPlay: "连续播放片段",
             continue: "继续观看",
             recentRow: "最近更新的播放列表",
-            recentSub: "近7天 · 最新",
+            recentSub: "近7天，最新",
             newEps: (e) => `新视频 ${e}个`,
-            stagexSub: "录音·舞台练习 · 最新",
+            stagexSub: "录音、舞台练习，最新",
             origSub: "NMIXX频道系列",
             liveSeries: "直播系列",
             diaryRow: "按年份直播",
-            fansSub: "粉丝俱乐部专属 · 跳转FANS",
+            fansSub: "粉丝俱乐部专属，跳转FANS",
             eraRow: (e) => `${e} 活动期`,
             preDebut: "出道前",
             webOrig: "NMIXX原创",
             webGuest: "NMIXX出差中 ✈️",
             webOrigDesc: "NMIXX频道制作的系列，按最近更新排序。",
             webGuestDesc: "在其他频道出演的视频，按最近更新排序。",
-            stageDesc: "按活动期整理了音乐节目、直拍以及官方MV·表演。",
+            stageDesc: "按活动期整理了音乐节目、直拍以及官方MV和表演。",
             stab_all: "按活动期",
             stab_inkigayo: "人气歌谣",
             stab_musiccore: "音乐中心",
@@ -611,11 +1220,11 @@
             stab_limo: "Limousine Service",
             stab_vina: "比尼亚德尔马",
             stab_univ: "大学庆典",
-            stab_awards: "年末·颁奖典礼",
+            stab_awards: "年末、颁奖典礼",
             stab_etc: "其他舞台",
-            stab_mv: "MV·表演",
-            prog_etc: "其他舞台·现场",
-            stageAllSec: "音乐节目 · 全部",
+            stab_mv: "MV和表演",
+            prog_etc: "其他舞台、现场",
+            stageAllSec: "全部音乐节目",
             secStage: "舞台",
             secFancam: "直拍",
             noStage: "暂无舞台视频。",
@@ -626,20 +1235,20 @@
             kind_shortsx: "短视频系列",
             shortsUnitSec: "小分队短视频",
             shortsUnitSub:
-              "按 LILY·HAEWON·SULLYOON·BAE·JIWOO·KYUJIN，NMIXX 的顺序排列",
+              "按 LILY、HAEWON、SULLYOON、BAE、JIWOO、KYUJIN，NMIXX 的顺序排列",
             memAll: "全部",
             shortsChalSec: "挑战",
             shortsEraSec: "按活动期",
             ttTap: "在 iPhone 上会静音播放，点击视频里的声音按钮即可开启声音。",
             tvDesc:
-              "完整回放链接到Wavve·TVING·Netflix，YouTube片段可以在这里连续观看。",
+              "完整回放链接到Wavve、TVING、Netflix，YouTube片段可以在这里连续观看。",
             tvEmpty: "暂无节目。",
             liveDesc:
               "YouTube直播可以在这里连续观看，FANS直播点击后会跳转到FANS应用(网页)。",
             liveEmpty: "暂无直播。",
             seriesEmpty: "暂无系列。",
             yearLive: (e) => `${e}年直播`,
-            yearLiveSub: (e) => `${e}场 · 最新`,
+            yearLiveSub: (e) => `${e}场，最新`,
             close: "关闭",
             ytTip: "按当前顺序在YouTube连续播放",
             noLink: "回放链接准备中",
@@ -651,7 +1260,7 @@
             tipOld: "当前：最早(点击切换为最新)",
             back: "返回",
             upNext: "下一集",
-            upNextIn: (e) => `下一集 · ${e}秒后播放`,
+            upNextIn: (e) => `下一集，${e}秒后播放`,
             playNow: "立即播放",
             cancel: "取消",
             prevEp: "上一集",
@@ -663,7 +1272,7 @@
               "直接打开文件时YouTube会阻止播放，请用发布到网上的https://地址(或本地服务器)打开。",
             lastVideo: "这是最后一个视频。",
             searchPh: "搜索标题",
-            searchRes: (e) => `“${e.q}”的搜索结果 · ${e.n}个`,
+            searchRes: (e) => `“${e.q}”的搜索结果 ${e.n}个`,
             noResults: "没有搜索结果。",
             inclShorts: "包含短视频",
             univNote: "仅收录各大学官方频道和NMIXX官方频道的视频。",
@@ -681,7 +1290,7 @@
               "tour-zero-frontier":
                 "NMIXX首次世界巡演「EPISODE 1: ZERO FRONTIER」视频合集。",
               "orig-nmixx-documentary-69cb89":
-                "‘THE FIRST NOTE’ · ‘NONSTOP TO THE TOP’ · ‘FOR EVERY ANSWER’ — NMIXX纪录片三部曲。",
+                "‘THE FIRST NOTE’、‘NONSTOP TO THE TOP’、‘FOR EVERY ANSWER’ — NMIXX纪录片三部曲。",
               diary: (e) =>
                 `${e}年的直播合集。` +
                 ("2022" === e ? "V LIVE时期的直播。" : ""),
@@ -696,12 +1305,26 @@
             nav_stage: "舞臺",
             nav_live: "直播",
             nav_shorts: "短影片",
-            foot: "影片版權歸各頻道及電視臺所有。by 삐용",
+            nav_original: "原創",
+            clubLinkOnly: "影片僅以連結形式提供，僅限粉絲俱樂部會員觀看",
+            clubLinkOnlySub:
+              "本站不儲存也不播放影片，只整理了前往官方網站(FANS、NSWER JAPAN)的連結。",
+            nav_club: "粉絲俱樂部",
+            kind_nswer: "NSWER JAPAN",
+            clubDesc:
+              "僅限粉絲俱樂部會員觀看的影片。點選後跳轉到各粉絲俱樂部網站。",
+            nswerSub: "日本官方粉絲俱樂部，跳轉網站",
+            nswerDesc:
+              "NMIXX日本官方粉絲俱樂部 NSWER JAPAN 的會員專屬影片。點選後在粉絲俱樂部網站中開啟，僅限會員觀看。「通用」表示PC網站和手機網站都有的影片。",
+            ntag_both: "通用",
+            ntag_pc: "PC",
+            ntag_m: "手機",
+            foot: "本網站為非官方粉絲網站，不以營利為目的。所有影片和圖片的版權歸各頻道、電視臺及JYP Entertainment與NMIXX所有。",
             soundOn: "開啟聲音",
             introReplay: "重看片頭",
             soundOff: "關閉聲音",
             introSkip: "跳過片頭 ›",
-            kind_tour: "巡演·演唱會",
+            kind_tour: "巡演、演唱會",
             kind_guest: "網綜出演",
             kind_tv: "電視節目",
             kind_live: "直播",
@@ -711,12 +1334,12 @@
             kind_stageall: "音樂節目",
             kind_stagex: "舞臺幕後",
             kind_shorts: "短影片",
-            kind_mv: "MV·表演",
+            kind_mv: "MV和表演",
             kind_nmixxetc: "MIXX特輯",
             sample: "示例",
             fansClub: "粉絲俱樂部",
             fansGen: (e) => `NSWER ${e}期`,
-            fansTitle: (e) => `FANS直播 · ${e}`,
+            fansTitle: (e) => `FANS直播（${e}）`,
             diaryTitle: (e) => `直播日記 ${e}`,
             nVideos: (e) => `${e}個影片`,
             nLives: (e) => `${e}場直播`,
@@ -732,20 +1355,20 @@
             clipPlay: "連續播放片段",
             continue: "繼續觀看",
             recentRow: "最近更新的播放清單",
-            recentSub: "近7天 · 最新",
+            recentSub: "近7天，最新",
             newEps: (e) => `新影片 ${e}個`,
-            stagexSub: "錄音·舞臺練習 · 最新",
+            stagexSub: "錄音、舞臺練習，最新",
             origSub: "NMIXX頻道系列",
             liveSeries: "直播系列",
             diaryRow: "按年份直播",
-            fansSub: "粉絲俱樂部專屬 · 跳轉FANS",
+            fansSub: "粉絲俱樂部專屬，跳轉FANS",
             eraRow: (e) => `${e} 活動期`,
             preDebut: "出道前",
             webOrig: "NMIXX原創",
             webGuest: "NMIXX出差中 ✈️",
             webOrigDesc: "NMIXX頻道製作的系列，按最近更新排序。",
             webGuestDesc: "在其他頻道出演的影片，按最近更新排序。",
-            stageDesc: "按活動期整理了音樂節目、直拍以及官方MV·表演。",
+            stageDesc: "按活動期整理了音樂節目、直拍以及官方MV和表演。",
             stab_all: "按活動期",
             stab_inkigayo: "人氣歌謠",
             stab_musiccore: "音樂中心",
@@ -757,11 +1380,11 @@
             stab_limo: "Limousine Service",
             stab_vina: "比尼亞德爾馬",
             stab_univ: "大學慶典",
-            stab_awards: "年末·頒獎典禮",
+            stab_awards: "年末、頒獎典禮",
             stab_etc: "其他舞臺",
-            stab_mv: "MV·表演",
-            prog_etc: "其他舞臺·現場",
-            stageAllSec: "音樂節目 · 全部",
+            stab_mv: "MV和表演",
+            prog_etc: "其他舞臺、現場",
+            stageAllSec: "全部音樂節目",
             secStage: "舞臺",
             secFancam: "直拍",
             noStage: "暫無舞臺影片。",
@@ -772,20 +1395,20 @@
             kind_shortsx: "短影片系列",
             shortsUnitSec: "小分隊短影片",
             shortsUnitSub:
-              "按 LILY·HAEWON·SULLYOON·BAE·JIWOO·KYUJIN，NMIXX 的順序排列",
+              "按 LILY、HAEWON、SULLYOON、BAE、JIWOO、KYUJIN，NMIXX 的順序排列",
             memAll: "全部",
             shortsChalSec: "挑戰",
             shortsEraSec: "按活動期",
             ttTap: "在 iPhone 上會靜音播放，點選影片裡的聲音按鈕即可開啟聲音。",
             tvDesc:
-              "完整回放連結到Wavve·TVING·Netflix，YouTube片段可以在這裡連續觀看。",
+              "完整回放連結到Wavve、TVING、Netflix，YouTube片段可以在這裡連續觀看。",
             tvEmpty: "暫無節目。",
             liveDesc:
               "YouTube直播可以在這裡連續觀看，FANS直播點選後會跳轉到FANS App(網頁)。",
             liveEmpty: "暫無直播。",
             seriesEmpty: "暫無系列。",
             yearLive: (e) => `${e}年直播`,
-            yearLiveSub: (e) => `${e}場 · 最新`,
+            yearLiveSub: (e) => `${e}場，最新`,
             close: "關閉",
             ytTip: "按目前順序在YouTube連續播放",
             noLink: "回放連結準備中",
@@ -797,7 +1420,7 @@
             tipOld: "目前：最早(點選切換為最新)",
             back: "返回",
             upNext: "下一集",
-            upNextIn: (e) => `下一集 · ${e}秒後播放`,
+            upNextIn: (e) => `下一集，${e}秒後播放`,
             playNow: "立即播放",
             cancel: "取消",
             prevEp: "上一集",
@@ -809,7 +1432,7 @@
               "直接開啟檔案時YouTube會阻止播放，請用發布到網上的https://地址(或本地伺服器)開啟。",
             lastVideo: "這是最後一個影片。",
             searchPh: "搜尋標題",
-            searchRes: (e) => `“${e.q}”的搜尋結果 · ${e.n}個`,
+            searchRes: (e) => `“${e.q}”的搜尋結果 ${e.n}個`,
             noResults: "沒有搜尋結果。",
             inclShorts: "包含短影片",
             univNote: "僅收錄各大學官方頻道和NMIXX官方頻道的影片。",
@@ -827,7 +1450,7 @@
               "tour-zero-frontier":
                 "NMIXX首次世界巡演「EPISODE 1: ZERO FRONTIER」影片合集。",
               "orig-nmixx-documentary-69cb89":
-                "‘THE FIRST NOTE’ · ‘NONSTOP TO THE TOP’ · ‘FOR EVERY ANSWER’ — NMIXX紀錄片三部曲。",
+                "‘THE FIRST NOTE’、‘NONSTOP TO THE TOP’、‘FOR EVERY ANSWER’ — NMIXX紀錄片三部曲。",
               diary: (e) =>
                 `${e}年的直播合集。` +
                 ("2022" === e ? "V LIVE時期的直播。" : ""),
@@ -842,7 +1465,22 @@
             nav_stage: "Escenarios",
             nav_live: "Directos",
             nav_shorts: "Shorts",
-            foot: "Los derechos de los vídeos pertenecen a cada canal y cadena. by 삐용",
+            nav_original: "Originales",
+            clubLinkOnly:
+              "Los vídeos solo se ofrecen como enlaces y solo pueden verlos los miembros del club de fans",
+            clubLinkOnlySub:
+              "Este sitio no guarda ni reproduce los vídeos. Solo reúne enlaces a los sitios oficiales (FANS, NSWER JAPAN).",
+            nav_club: "Club de fans",
+            kind_nswer: "NSWER JAPAN",
+            clubDesc:
+              "Vídeos solo para miembros del club de fans. Al tocarlos se abre la web del club.",
+            nswerSub: "Club de fans oficial de Japón, se abre la web",
+            nswerDesc:
+              "Vídeos exclusivos para miembros de NSWER JAPAN, el club de fans oficial de NMIXX en Japón. Se abren en la web del club y solo los miembros pueden verlos. «Ambos» indica que el vídeo está en la web para PC y en la móvil.",
+            ntag_both: "Ambos",
+            ntag_pc: "PC",
+            ntag_m: "Móvil",
+            foot: "Sitio de fans no oficial y sin fines de lucro. Todos los vídeos e imágenes pertenecen a sus respectivos canales y cadenas, a JYP Entertainment y a NMIXX.",
             soundOn: "Activar sonido",
             introReplay: "Ver la intro otra vez",
             soundOff: "Silenciar",
@@ -862,7 +1500,7 @@
             sample: "Ejemplo",
             fansClub: "Club de fans",
             fansGen: (e) => `NSWER ${e}.ª gen.`,
-            fansTitle: (e) => `Directos de FANS · ${e}`,
+            fansTitle: (e) => `Directos de FANS (${e})`,
             diaryTitle: (e) => `Diario de directos ${e}`,
             nVideos: (e) => (1 === e ? "1 vídeo" : `${e} vídeos`),
             nLives: (e) => (1 === e ? "1 directo" : `${e} directos`),
@@ -879,13 +1517,13 @@
             clipPlay: "Ver clips",
             continue: "Seguir viendo",
             recentRow: "Listas actualizadas recientemente",
-            recentSub: "Últimos 7 días · más recientes",
+            recentSub: "Últimos 7 días, más recientes",
             newEps: (e) => `${e} ${1 === e ? "video nuevo" : "videos nuevos"}`,
-            stagexSub: "Grabaciones y ensayos · más recientes",
+            stagexSub: "Grabaciones y ensayos, más recientes",
             origSub: "Series del canal de NMIXX",
             liveSeries: "Series de directos",
             diaryRow: "Directos por año",
-            fansSub: "Solo club de fans · se abre en FANS",
+            fansSub: "Solo club de fans, se abre en FANS",
             eraRow: (e) => `Era ${e}`,
             preDebut: "Antes del debut",
             webOrig: "Originales de NMIXX",
@@ -911,7 +1549,7 @@
             stab_etc: "Otros escenarios",
             stab_mv: "MV y performances",
             prog_etc: "Otros escenarios y directos",
-            stageAllSec: "Programas musicales · todo",
+            stageAllSec: "Todos los programas musicales",
             secStage: "Escenarios",
             secFancam: "Fancams",
             noStage: "No hay escenarios.",
@@ -936,7 +1574,7 @@
             liveEmpty: "Aún no hay directos.",
             seriesEmpty: "Aún no hay series.",
             yearLive: (e) => `Directos de ${e}`,
-            yearLiveSub: (e) => `${e} · más recientes`,
+            yearLiveSub: (e) => `${e}, más recientes`,
             close: "Cerrar",
             ytTip: "Reproducir en YouTube en el orden actual",
             noLink: "Enlace en preparación",
@@ -948,7 +1586,7 @@
             tipOld: "Ahora: más antiguos (toca para ver los más recientes)",
             back: "Atrás",
             upNext: "Siguiente",
-            upNextIn: (e) => `Siguiente · en ${e} s`,
+            upNextIn: (e) => `Siguiente en ${e} s`,
             playNow: "Reproducir ahora",
             cancel: "Cancelar",
             prevEp: "Anterior",
@@ -962,7 +1600,7 @@
               "Si abres el archivo directamente, YouTube bloquea la reproducción. Ábrelo desde una dirección https:// (o un servidor local).",
             lastVideo: "Es el último vídeo.",
             searchPh: "Buscar títulos",
-            searchRes: (e) => `Resultados de «${e.q}» · ${e.n}`,
+            searchRes: (e) => `Resultados de «${e.q}»: ${e.n}`,
             noResults: "No hay resultados.",
             inclShorts: "Incluir shorts",
             univNote:
@@ -984,7 +1622,7 @@
               "tour-zero-frontier":
                 "Vídeos de la primera gira mundial de NMIXX, «EPISODE 1: ZERO FRONTIER».",
               "orig-nmixx-documentary-69cb89":
-                "‘THE FIRST NOTE’ · ‘NONSTOP TO THE TOP’ · ‘FOR EVERY ANSWER’ — la trilogía documental de NMIXX.",
+                "‘THE FIRST NOTE’, ‘NONSTOP TO THE TOP’, ‘FOR EVERY ANSWER’ — la trilogía documental de NMIXX.",
               diary: (e) =>
                 `Directos de ${e}.` +
                 ("2022" === e ? " De la época de V LIVE." : ""),
@@ -999,7 +1637,22 @@
             nav_stage: "Stages",
             nav_live: "Lives",
             nav_shorts: "Shorts",
-            foot: "All videos belong to their respective channels and broadcasters. by 삐용",
+            nav_original: "Originals",
+            clubLinkOnly:
+              "Videos are provided as links only, and only fan club members can watch them",
+            clubLinkOnlySub:
+              "This site does not store or play these videos. It only lists links to the official sites (FANS, NSWER JAPAN).",
+            nav_club: "Fan club",
+            kind_nswer: "NSWER JAPAN",
+            clubDesc:
+              "Videos for fan club members only. Tapping one opens that fan club's site.",
+            nswerSub: "Japan official fan club, opens the site",
+            nswerDesc:
+              "Members-only videos from NSWER JAPAN, NMIXX's official Japanese fan club. They open on the fan club site and only members can watch. 'Both' means the video is on both the PC site and the mobile site.",
+            ntag_both: "Both",
+            ntag_pc: "PC",
+            ntag_m: "Mobile",
+            foot: "This is an unofficial, non-profit fan site. All videos and images belong to their respective channels and broadcasters, JYP Entertainment and NMIXX.",
             soundOn: "Sound on",
             introReplay: "Replay intro",
             soundOff: "Sound off",
@@ -1019,7 +1672,7 @@
             sample: "Sample",
             fansClub: "Fan club",
             fansGen: (e) => `NSWER Gen ${e}`,
-            fansTitle: (e) => `FANS lives · ${e}`,
+            fansTitle: (e) => `FANS lives (${e})`,
             diaryTitle: (e) => `Live Diary ${e}`,
             nVideos: (e) => (1 === e ? "1 video" : `${e} videos`),
             nLives: (e) => (1 === e ? "1 live" : `${e} lives`),
@@ -1036,13 +1689,13 @@
             clipPlay: "Play clips",
             continue: "Continue watching",
             recentRow: "Recently updated playlists",
-            recentSub: "Last 7 days · newest first",
+            recentSub: "Last 7 days, newest first",
             newEps: (e) => `${e} new ${1 === e ? "video" : "videos"}`,
-            stagexSub: "Recording & stage practice · newest first",
+            stagexSub: "Recording & stage practice, newest first",
             origSub: "Series from the NMIXX channel",
             liveSeries: "Live series",
             diaryRow: "Lives by year",
-            fansSub: "Fan club only · opens FANS",
+            fansSub: "Fan club only, opens FANS",
             eraRow: (e) => `${e} era`,
             preDebut: "Pre-debut",
             webOrig: "NMIXX Originals",
@@ -1068,7 +1721,7 @@
             stab_etc: "Other stages",
             stab_mv: "MVs & performances",
             prog_etc: "Other stages & live",
-            stageAllSec: "Music shows · all",
+            stageAllSec: "All music shows",
             secStage: "Stages",
             secFancam: "Fancams",
             noStage: "No stage videos.",
@@ -1093,7 +1746,7 @@
             liveEmpty: "No lives yet.",
             seriesEmpty: "No series yet.",
             yearLive: (e) => `${e} lives`,
-            yearLiveSub: (e) => `${e} · newest first`,
+            yearLiveSub: (e) => `${e}, newest first`,
             close: "Close",
             ytTip: "Play on YouTube in the current order",
             noLink: "Replay link coming soon",
@@ -1105,7 +1758,7 @@
             tipOld: "Now: oldest first (tap for newest)",
             back: "Back",
             upNext: "Up next",
-            upNextIn: (e) => `Up next · in ${e}s`,
+            upNextIn: (e) => `Up next in ${e}s`,
             playNow: "Play now",
             cancel: "Cancel",
             prevEp: "Previous",
@@ -1119,7 +1772,7 @@
               "YouTube blocks playback when the file is opened directly. Open it from an https:// address (or a local server).",
             lastVideo: "That's the last video.",
             searchPh: "Search titles",
-            searchRes: (e) => `Results for “${e.q}” · ${e.n}`,
+            searchRes: (e) => `Results for “${e.q}”: ${e.n}`,
             noResults: "No results.",
             inclShorts: "Include Shorts",
             univNote:
@@ -1141,7 +1794,7 @@
               "tour-zero-frontier":
                 "Videos from NMIXX's first world tour, 'EPISODE 1: ZERO FRONTIER'.",
               "orig-nmixx-documentary-69cb89":
-                "‘THE FIRST NOTE’ · ‘NONSTOP TO THE TOP’ · ‘FOR EVERY ANSWER’ — NMIXX's three-part documentary.",
+                "‘THE FIRST NOTE’, ‘NONSTOP TO THE TOP’, ‘FOR EVERY ANSWER’ — NMIXX's three-part documentary.",
               diary: (e) =>
                 `Lives from ${e}.` +
                 ("2022" === e ? " From the V LIVE days." : ""),
@@ -1151,24 +1804,24 @@
           },
         },
         B = ["ko", "en", "ja", "zh", "zht", "es"];
-      let L = (() => {
+      let p = (() => {
         try {
           const e = localStorage.getItem("nmixx-lang");
           if (B.includes(e)) return e;
         } catch {}
         return "ko";
       })();
-      function A(e, t) {
-        const i = C[L][e] ?? C.ko[e];
+      function g(e, t) {
+        const i = L[p][e] ?? L.ko[e];
         return "function" == typeof i ? i(t) : i;
       }
-      const p = (e) => A("univx" === e ? "stab_univ" : "kind_" + e),
-        g = (e) => ("데뷔 전" === e ? A("preDebut") : e),
-        m = (e) => {
+      const m = (e) => g("univx" === e ? "stab_univ" : "kind_" + e),
+        P = (e) => ("데뷔 전" === e ? g("preDebut") : e),
+        u = (e) => {
           const t = /^NSWER (\d+)/.exec(e || "");
-          return t ? A("fansGen", t[1]) : A("fansClub");
+          return t ? g("fansGen", t[1]) : g("fansClub");
         },
-        P = {
+        v = {
           팬즈: "FANS",
           유튜브: "YouTube",
           틱톡: "TikTok",
@@ -1176,8 +1829,8 @@
           티빙: "TVING",
           넷플릭스: "Netflix",
         },
-        u = (e) => ("ko" === L ? e : P[e] || e),
-        v = {
+        k = (e) => ("ko" === p ? e : v[e] || e),
+        T = {
           "월간 5️⃣☀️1️⃣": {
             en: "Monthly 5️⃣☀️1️⃣",
             es: "Mensual 5️⃣☀️1️⃣",
@@ -1516,6 +2169,21 @@
           민음사TV: "Minumsa TV",
           "잠뜰 TV": "Jamtteul TV",
           안소희: "Ahn So-hee",
+          하이라이트: {
+            en: "Highlights",
+            es: "Destacados",
+            ja: "ハイライト",
+            zh: "精彩片段",
+            zht: "精彩片段",
+          },
+          "주간아.zip": {
+            en: "Weekly Idol.zip",
+            es: "Weekly Idol.zip",
+            ja: "週刊アイドル.zip",
+            zh: "一周偶像.zip",
+            zht: "一週偶像.zip",
+          },
+          "원더케이 오리지널": "1theK Originals",
           "출장십오야 X JYP": {
             en: "Business Trip 15 Nights X JYP",
             es: "Viaje de trabajo 15 noches X JYP",
@@ -1742,7 +2410,7 @@
           우따따: "Uttatta",
           박진솔: "Park Jinsol",
         };
-      Object.assign(v, {
+      Object.assign(T, {
         설쿄: "Seolkyo",
         "일일칠 - 117": "117",
         "컨디션⚡": "Condition⚡",
@@ -1808,7 +2476,7 @@
         "서울가요대상 Seoul Music Awards": "Seoul Music Awards",
         "KBS 레전드 케이팝": "KBS Legend K-pop",
       });
-      const k = {
+      const Y = {
           인기가요: "inkigayo",
           음악중심: "musiccore",
           뮤직뱅크: "musicbank",
@@ -1816,30 +2484,31 @@
           쇼챔피언: "showchampion",
           더쇼: "theshow",
         },
-        Y = {
+        U = {
           en: (e) => `${e} Comeback Interview`,
           es: (e) => `Entrevista de comeback de ${e}`,
           ja: (e) => `${e} カムバックインタビュー`,
           zh: (e) => `${e} 回归采访`,
           zht: (e) => `${e} 回歸採訪`,
         };
-      function T(e) {
-        if ("ko" === L || !e) return e;
-        const t = v[e];
+      function y(e) {
+        if ("ko" === p || !e) return e;
+        const t = T[e];
         if (t)
           return "string" == typeof t
             ? t
-            : t[L] || ("zht" === L && t.zh) || t.en;
-        if (e.includes(", ")) return e.split(", ").map(T).join(", ");
+            : t[p] || ("zht" === p && t.zh) || t.en;
+        if (e.includes(", ")) return e.split(", ").map(y).join(", ");
         const i = /^(.+) 컴백 인터뷰$/.exec(e);
-        return i && k[i[1]] ? Y[L](A("stab_" + k[i[1]])) : e;
+        return i && Y[i[1]] ? U[p](g("stab_" + Y[i[1]])) : e;
       }
-      function U(e) {
-        if ("eralist" === e.kind) return A("eraRow", g(e.era));
-        if ("ko" === L) return e.title;
+      function D(e) {
+        if ("eralist" === e.kind) return g("eraRow", P(e.era));
+        if ("nswer" === e.kind) return _(e.tr, e.title);
+        if ("ko" === p) return e.title;
         if (["stageall", "shorts", "mv", "nmixxetc"].includes(e.kind))
-          return A("kind_" + e.kind);
-        if ("univ" === e.prog) return T(e.title);
+          return g("kind_" + e.kind);
+        if ("univ" === e.prog) return y(e.title);
         if ("limo" === e.prog)
           return e.title
             .replace(/엔믹스 완전체/, "NMIXX")
@@ -1859,12 +2528,12 @@
             );
         if ("stage" === e.kind)
           return (
-            A("etc" === e.prog ? "prog_etc" : "stab_" + e.prog) +
+            g("etc" === e.prog ? "prog_etc" : "stab_" + e.prog) +
             " " +
-            A("fancam" === e.ftype ? "secFancam" : "secStage")
+            g("fancam" === e.ftype ? "secFancam" : "secStage")
           );
-        if (e.diary) return A("diaryTitle", e.title.match(/\d{4}/)[0]);
-        if ("fans" === e.kind) return A("fansTitle", m(e.only));
+        if (e.diary) return g("diaryTitle", e.title.match(/\d{4}/)[0]);
+        if ("fans" === e.kind) return g("fansTitle", u(e.only));
         if ("shortsx" === e.kind && e.unit && !e.solo) {
           const t = (e) =>
               e.replace(
@@ -1880,68 +2549,69 @@
                   })[e],
               ),
             i = /^(.+) \((.+)\)$/.exec(e.title);
-          return i ? `${T(i[1])} (${t(i[2])})` : t(e.title);
+          return i ? `${y(i[1])} (${t(i[2])})` : t(e.title);
         }
-        return T(e.title);
+        return y(e.title);
       }
-      function y(e) {
-        if ("ko" === L || !e.desc) return e.desc;
-        const t = C[L].descs || {};
+      function W(e) {
+        if ("nswer" === e.kind) return g("nswerDesc");
+        if ("ko" === p || !e.desc) return e.desc;
+        const t = L[p].descs || {};
         return e.diary
           ? t.diary
             ? t.diary(e.title.match(/\d{4}/)[0])
             : e.desc
           : "fans" === e.kind
             ? t.fans
-              ? t.fans(m(e.only))
+              ? t.fans(u(e.only))
               : e.desc
             : t[e.id] || e.desc;
       }
-      function D() {
+      function F() {
         ((document.documentElement.lang =
-          { zh: "zh-Hans", zht: "zh-Hant" }[L] || L),
+          { zh: "zh-Hans", zht: "zh-Hant" }[p] || p),
           document
             .querySelectorAll("[data-i18n]")
-            .forEach((e) => (e.textContent = A(e.dataset.i18n))),
+            .forEach((e) => (e.textContent = g(e.dataset.i18n))),
           document
             .querySelectorAll("[data-i18n-aria]")
             .forEach((e) =>
-              e.setAttribute("aria-label", A(e.dataset.i18nAria)),
+              e.setAttribute("aria-label", g(e.dataset.i18nAria)),
             ),
           document
             .querySelectorAll("[data-i18n-ph]")
-            .forEach((e) => (e.placeholder = A(e.dataset.i18nPh))),
+            .forEach((e) => (e.placeholder = g(e.dataset.i18nPh))),
           document
             .querySelectorAll("[data-i18n-title]")
-            .forEach((e) => (e.title = A(e.dataset.i18nTitle))),
-          (l("#langSel").value = L),
-          zt && zt(),
-          Ct && ((l("#pSeries").textContent = U(Ct.s)), Gt()));
+            .forEach((e) => (e.title = g(e.dataset.i18nTitle))),
+          (I("#langSel").value = p),
+          li && li(),
+          vt && ((I("#pSeries").textContent = D(vt.s)), ti()));
         const e = window.scrollY;
-        ((lt = ""), Xt(), window.scrollTo(0, e));
+        ((st = ""), ht(), window.scrollTo(0, e));
       }
-      l("#langSel").onchange = (e) => {
-        L = e.target.value;
+      I("#langSel").onchange = (e) => {
+        p = e.target.value;
         try {
-          localStorage.setItem("nmixx-lang", L);
+          localStorage.setItem("nmixx-lang", p);
         } catch {}
-        D();
+        F();
       };
-      const W = (e) =>
+      const b = (e) =>
           e.url || `https://app.fans/community/nmixx/media/${e.id}`,
-        F = (e) =>
+        R = (e) =>
           e ? e.replace(/^NSWER (\d+)(st|nd|rd|th)$/, "NSWER $1기") : "팬클럽";
-      ([...new Set(i.map((e) => e.only))].forEach((e) => {
+      [...new Set(i.map((e) => e.only))].forEach((e) => {
         const a = i
             .filter((t) => t.only === e)
             .sort((e, t) => t.date.localeCompare(e.date)),
-          d = F(e);
+          d = R(e);
         t.push({
           id: "fans-" + (e || "etc").toLowerCase().replace(/\W+/g, "-"),
           kind: "fans",
           lock: 1,
           only: e,
-          title: `팬즈 라이브 · ${d}`,
+          title: `팬즈 라이브 (${d})`,
           channel: "FANS",
           poster: a[0].thumb,
           desc: `${d} 팬클럽 전용 팬즈 라이브 다시보기입니다. 누르면 팬즈에서 열리며, 팬클럽 회원만 볼 수 있습니다.`,
@@ -1949,14 +2619,68 @@
             id: e.id,
             title: e.title,
             date: e.date,
+            at: e.at,
             ch: e.member,
-            link: W(e),
+            link: b(e),
             img: e.thumb,
             lock: 1,
             via: "팬즈",
           })),
         });
-      }),
+      });
+      const H = {
+          pc: [
+            "https://nswerjapan.com/s/222/diary/detail/",
+            "?cd=movie",
+            "NSWER JAPAN",
+          ],
+          m: [
+            "https://m.nswerjapan.com/s/222m/diary/detail/",
+            "?cd=movie_mobile",
+            "NSWER JAPAN MOBILE",
+          ],
+        },
+        w = (e, t) => H[e][0] + t + H[e][1],
+        f = (e) => {
+          const t = e.pc ? "pc" : "m";
+          return {
+            id: "nswer-" + (e.pc || e.m),
+            title: e.t,
+            tr: e.tr,
+            date: e.d,
+            link: w(t, e.pc || e.m),
+            link2: e.pc && e.m ? w("m", e.m) : "",
+            via: H[t][2],
+            ntag: e.pc && e.m ? "both" : t,
+          };
+        },
+        J = (e) =>
+          [
+            ["pc", "https://nswerjapan.com/s/222/diary/movie/list"],
+            [
+              "m",
+              "https://m.nswerjapan.com/s/222m/diary/movie_mobile/list?cd=movie_mobile",
+            ],
+          ]
+            .filter(([t]) => e.some((e) => e[t]))
+            .map(([e, t]) => ({ label: H[e][2], url: t })),
+        _ = (e, t) => ("ja" !== p && e && e[p]) || t,
+        V = (e, t, i, a) => ({
+          id: e,
+          kind: "nswer",
+          lock: 1,
+          title: t,
+          tr: a,
+          channel: "NSWER JAPAN",
+          poster: "",
+          links: J(i),
+          eps: i.map(f),
+        });
+      (d.length && t.push(V("nswer-all", "NSWER JAPAN MOVIE", d)),
+        Object.entries(a).forEach(([e, i]) => {
+          const a = d.filter((t) => t.g === e);
+          a.length && t.push(V("nswer-" + e, i.t, a, i.tr));
+        }),
         [
           ...new Set(t.filter((e) => "stage" === e.kind).map((e) => e.era)),
         ].forEach((e) => {
@@ -1981,14 +2705,14 @@
             (a.eps.push(...d.eps.map((e) => ({ ...e, ch: e.ch || d.channel }))),
             t.splice(t.indexOf(d), 1));
         }));
-      const b = (e) => ({
+      const G = (e) => ({
         ...e,
         tt: 1,
         v: 1,
         ch: "TikTok",
         img: e.img ? `tt/${e.id}.jpg` : "",
       });
-      (a.forEach((e) => {
+      (l.forEach((e) => {
         let i = t.find((t) => "shorts" === t.kind && t.era === e.era);
         (i ||
           t.push(
@@ -2001,9 +2725,9 @@
               eps: [],
             }),
           ),
-          i.eps.push(b(e)));
+          i.eps.push(G(e)));
       }),
-        d.forEach((e) =>
+        X.forEach((e) =>
           t.push({
             id: e.id,
             kind: "shortsx",
@@ -2012,26 +2736,26 @@
             solo: e.solo,
             title: e.title,
             channel: "NMIXX",
-            eps: e.eps.map((e) => (e.tt ? b(e) : { ...e, v: 1 })),
+            eps: e.eps.map((e) => (e.tt ? G(e) : { ...e, v: 1 })),
           }),
         ),
         t.forEach((e) => e.eps?.sort((e, t) => e.date.localeCompare(t.date))));
-      const H = "nmixx-shows-order";
-      let w = (() => {
+      const x = "nmixx-shows-order";
+      let Z = (() => {
         try {
-          return "old" === localStorage.getItem(H) ? "old" : "new";
+          return "old" === localStorage.getItem(x) ? "old" : "new";
         } catch {
           return "new";
         }
       })();
-      function R(e) {
-        w = e;
+      function z(e) {
+        Z = e;
         try {
-          localStorage.setItem(H, e);
+          localStorage.setItem(x, e);
         } catch {}
       }
-      let f = null;
-      const J = [
+      let Q = null;
+      const j = [
           ["LILY", "릴리"],
           ["HAEWON", "해원"],
           ["SULLYOON", "설윤"],
@@ -2039,40 +2763,40 @@
           ["JIWOO", "지우"],
           ["KYUJIN", "규진"],
         ],
-        _ = (e) =>
+        q = (e) =>
           e.solo
             ? `<div class="mchips">${[
-                [null, A("memAll")],
-                ...J.map(([e, t]) => [e, "ko" === L ? t : e]),
+                [null, g("memAll")],
+                ...j.map(([e, t]) => [e, "ko" === p ? t : e]),
               ]
                 .filter(([t]) => !t || e.eps.some((e) => e.m === t))
                 .map(
                   ([e, t]) =>
-                    `<button class="mchip${f === e ? " on" : ""}" data-mem="${e || ""}">${X(t)}</button>`,
+                    `<button class="mchip${Q === e ? " on" : ""}" data-mem="${e || ""}">${n(t)}</button>`,
                 )
                 .join("")}</div>`
             : "",
-        V = (e) => {
+        $ = (e) => {
           const t = (e.eps || [])
             .map((e, t) => t)
-            .filter((t) => !e.solo || !f || e.eps[t].m === f);
+            .filter((t) => !e.solo || !Q || e.eps[t].m === Q);
           return (
-            "new" === w && t.reverse(),
+            "new" === Z && t.reverse(),
             [
               ...t.filter((t) => e.eps[t].link),
               ...t.filter((t) => !e.eps[t].link),
             ]
           );
         },
-        G = (e) => V(e).filter((t) => !c(e.eps[t])),
-        x = (e) => V(e).filter((t) => s(e.eps[t])),
-        Z = (e) =>
+        ee = (e) => $(e).filter((t) => !h(e.eps[t])),
+        te = (e) => $(e).filter((t) => r(e.eps[t])),
+        ie = (e) =>
           "https://www.youtube.com/watch_videos?video_ids=" +
-          x(e)
+          te(e)
             .slice(0, 50)
             .map((t) => e.eps[t].id)
             .join(","),
-        Q = {
+        ae = {
           play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>',
           info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>',
           ext: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
@@ -2082,56 +2806,58 @@
           r: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg>',
           lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
         },
-        z = 14,
-        j = (e, t) =>
+        de = 14,
+        le = (e, t) =>
           new Date(Date.parse(e) - 864e5 * t).toISOString().slice(0, 10);
-      function q(t) {
+      function Xe(t) {
         if (!t) return null;
-        const i = e.find((i) => t >= j(i.date, i === e.at(-1) ? 0 : z));
+        const i = e.find(
+          (i) => !i.jp && t >= le(i.date, i === e.at(-1) ? 0 : de),
+        );
         return i ? i.name : null;
       }
-      const $ = "nmixx-shows-progress";
-      function ee() {
+      const Ie = "nmixx-shows-progress";
+      function ne() {
         try {
-          return JSON.parse(localStorage.getItem($)) || {};
+          return JSON.parse(localStorage.getItem(Ie)) || {};
         } catch {
           return {};
         }
       }
-      function te(e) {
+      function Ne(e) {
         try {
-          localStorage.setItem($, JSON.stringify(e));
+          localStorage.setItem(Ie, JSON.stringify(e));
         } catch {}
       }
-      let ie = ee();
-      function ae(e, t, i) {
+      let Me = ne();
+      function oe(e, t, i) {
         return e
           ? i
-            ? de(e, "")
-            : `<img src="${X(e)}" alt="${X(t)}" loading="lazy" onerror="this.remove()">`
+            ? Oe(e, "")
+            : `<img src="${n(e)}" alt="${n(t)}" loading="lazy" onerror="this.remove()">`
           : "";
       }
-      function de(e, t, i) {
-        const a = i ? ` data-fallback="${X(i)}"` : ' onerror="this.remove()"';
-        return `<img class="${t} vfill" src="${X(e)}"${a} alt="" aria-hidden="true" loading="lazy"><img class="${t} vfg" src="${X(e)}"${a} alt="" loading="lazy">`;
+      function Oe(e, t, i) {
+        const a = i ? ` data-fallback="${n(i)}"` : ' onerror="this.remove()"';
+        return `<img class="${t} vfill" src="${n(e)}"${a} alt="" aria-hidden="true" loading="lazy"><img class="${t} vfg" src="${n(e)}"${a} alt="" loading="lazy">`;
       }
-      const le = (e) => !e.poster && !!h(e)?.v && !h(e).link;
-      function Xe(e, t) {
+      const ce = (e) => !e.poster && !!S(e)?.v && !S(e).link;
+      function se(e, t) {
         const i = e.eps[t],
-          a = c(i),
+          a = h(i),
           d = "live" === e.kind,
-          l = d ? i.title : U(e),
-          n = [d ? U(e) : e.eps.length > 1 ? i.title : T(e.channel), I(i.date)]
+          l = d ? i.title : D(e),
+          X = [d ? D(e) : e.eps.length > 1 ? i.title : y(e.channel), N(i.date)]
             .filter(Boolean)
-            .join(" · "),
-          M = `<div class="thumb">\n      <div class="ph">${X(U(e))}</div>\n      ${ae(O(i), i.title, i.v && !i.link)}\n      ${"tv" === e.kind ? `<span class="badge">${A("kind_tv")}</span>` : e.sample ? `<span class="badge dark">${A("sample")}</span>` : ""}\n      ${a ? `<span class="ext-ico">${Q.ext}</span>` : ""}\n    </div>\n    <div class="cap"><b>${X(l)}</b><span>${X(n)}</span></div>`;
+            .join(Ke()),
+          I = `<div class="thumb">\n      <div class="ph">${n(D(e))}</div>\n      ${oe(s(i), i.title, i.v && !i.link)}\n      ${"tv" === e.kind ? `<span class="badge">${g("kind_tv")}</span>` : e.sample ? `<span class="badge dark">${g("sample")}</span>` : ""}\n      ${a ? `<span class="ext-ico">${ae.ext}</span>` : ""}\n    </div>\n    <div class="cap"><b>${n(l)}</b><span>${n(X)}</span></div>`;
         return a
-          ? `<a class="card" href="${X(a)}" target="_blank" rel="noopener" title="${X(A("watchOn", u(i.via || "유튜브")))}">${M}</a>`
-          : `<button class="card" data-play="${X(e.id)}" data-ep="${t}">${M}</button>`;
+          ? `<a class="card" href="${n(a)}" target="_blank" rel="noopener" title="${n(g("watchOn", k(i.via || "유튜브")))}">${I}</a>`
+          : `<button class="card" data-play="${n(e.id)}" data-ep="${t}">${I}</button>`;
       }
-      function Ie(e, t = {}) {
+      function he(e, t = {}) {
         "object" != typeof t && (t = {});
-        const i = ie[e.id],
+        const i = Me[e.id],
           a = e.eps?.length || 0,
           d =
             !e.channel ||
@@ -2142,29 +2868,30 @@
               : e.channel,
           l =
             t.sub ||
-            [e.era ? g(e.era) : T(d), A("nVideos", a)]
+            [e.era ? P(e.era) : y(d), g("nVideos", a)]
               .filter(Boolean)
-              .join(" · "),
-          I = i && i.d ? Math.min(100, Math.round((i.t / i.d) * 100)) : 0,
-          n = e.sample
-            ? `<span class="badge dark">${A("sample")}</span>`
+              .join(Ke()),
+          X = i && i.d ? Math.min(100, Math.round((i.t / i.d) * 100)) : 0,
+          I = e.sample
+            ? `<span class="badge dark">${g("sample")}</span>`
             : {
-                tv: `<span class="badge">${A("kind_tv")}</span>`,
+                tv: `<span class="badge">${g("kind_tv")}</span>`,
                 fans: '<span class="badge">FANS</span>',
+                nswer: '<span class="badge">NSWER JAPAN</span>',
               }[e.kind] || "";
-        return `<button class="card" data-open="${X(e.id)}">\n    <div class="thumb${e.lock ? " locked" : ""}">\n      <div class="ph">${e.lock ? "" : X(U(e))}</div>\n      ${ae(r(e), U(e), le(e))}\n      ${e.lock ? `<div class="lock">${Q.lock}<b>${X(m(e.only))}</b><span>${A("nLives", a)}</span></div>` : ""}\n      ${n}\n      ${i ? `<div class="prog"><i style="width:${I}%"></i></div>` : ""}\n    </div>\n    <div class="cap"><b>${X(t.title || U(e))}</b><span>${X(l)}</span></div>\n  </button>`;
+        return `<button class="card" data-open="${n(e.id)}">\n    <div class="thumb${e.lock ? " locked" : ""}${"nswer" === e.kind ? " nsw" : ""}">\n      <div class="ph">${e.lock ? "" : n(D(e))}</div>\n      ${oe(t.img || E(e), D(e), ce(e))}\n      ${e.lock ? `<div class="lock">${ae.lock}<b>${n("nswer" === e.kind ? "NSWER JAPAN" : u(e.only))}</b><span>${g("nswer" === e.kind ? "nVideos" : "nLives", a)}</span></div>` : ""}\n      ${I}\n      ${i ? `<div class="prog"><i style="width:${X}%"></i></div>` : ""}\n    </div>\n    <div class="cap"><b>${n(t.title || D(e))}</b><span>${n(l)}</span></div>\n  </button>`;
       }
-      const ne = (e, t) =>
-        Ie(e, {
-          title: g(e.era),
-          sub: [t, A("nVideos", e.eps.length)].filter(Boolean).join(" · "),
+      const re = (e, t) =>
+        he(e, {
+          title: P(e.era),
+          sub: [t, g("nVideos", e.eps.length)].filter(Boolean).join(Ke()),
         });
-      function Me(e, t, i, a) {
+      function Se(e, t, i, a) {
         return t.length
-          ? `<section class="row">\n    <h2>${a ? `<a href="${X(a)}">${X(e)}<span class="go">›</span></a>` : X(e)}${i ? ` <small>${X(i)}</small>` : ""}</h2>\n    <div class="track-wrap">\n      <button class="arrow l" aria-label="${A("prev")}" hidden>${Q.l}</button>\n      <div class="track">${t.join("")}</div>\n      <button class="arrow r" aria-label="${A("next")}">${Q.r}</button>\n    </div>\n  </section>`
+          ? `<section class="row">\n    <h2>${a ? `<a href="${n(a)}">${n(e)}<span class="go">›</span></a>` : n(e)}${i ? ` <small>${n(i)}</small>` : ""}</h2>\n    <div class="track-wrap">\n      <button class="arrow l" aria-label="${g("prev")}" hidden>${ae.l}</button>\n      <div class="track">${t.join("")}</div>\n      <button class="arrow r" aria-label="${g("next")}">${ae.r}</button>\n    </div>\n  </section>`
           : "";
       }
-      function Ne(e) {
+      function Ee(e) {
         e.querySelectorAll(".track-wrap").forEach((e) => {
           const t = e.querySelector(".track"),
             i = e.querySelector(".arrow.l"),
@@ -2181,55 +2908,56 @@
             d());
         });
       }
-      const oe = (e, t) => N(t).localeCompare(N(e)),
-        Oe = 7,
-        ce = 8e3;
-      function se() {
+      const Ke = () => ("ja" === p || "zh" === p || "zht" === p ? "、" : ", "),
+        Ce = (e, t) => O(t).localeCompare(O(e)),
+        Ae = 7,
+        Le = 8e3;
+      function Be() {
         var e;
         return [
           "monthly-haewon",
           "tour-zero-frontier",
           "orig-nmixx-documentary-69cb89",
-          ((e = t.filter((e) => e.diary)), e.sort(oe)[0])?.id,
+          ((e = t.filter((e) => e.diary)), e.sort(Ce)[0])?.id,
           t
             .filter((e) => "stageall" === e.kind)
-            .sort((e, t) => me(e) - me(t))[0]?.id,
+            .sort((e, t) => De(e) - De(t))[0]?.id,
           "stage-recording",
           "stage-practice",
         ]
-          .map(E)
+          .map(C)
           .filter((e) => e && e.eps?.length)
           .slice(0, 7);
       }
-      const he = {
+      const pe = {
         "tour-zero-frontier": {
           desc: "엔믹스 첫 월드투어 ‘EPISODE 1: ZERO FRONTIER’ 영상 모음입니다.",
         },
         "orig-nmixx-documentary-69cb89": {
           title: "NMIXX Documentary",
-          desc: "‘THE FIRST NOTE’ · ‘NONSTOP TO THE TOP’ · ‘FOR EVERY ANSWER’ — 엔믹스 다큐멘터리 3부작입니다.",
+          desc: "‘THE FIRST NOTE’, ‘NONSTOP TO THE TOP’, ‘FOR EVERY ANSWER’ — 엔믹스 다큐멘터리 3부작입니다.",
         },
       };
-      Object.entries(he).forEach(([e, t]) => {
-        const i = E(e);
+      Object.entries(pe).forEach(([e, t]) => {
+        const i = C(e);
         i && Object.assign(i, t);
       });
-      const re = '<i class="mini"></i>';
-      function Se(e, t) {
+      const ge = '<i class="mini"></i>';
+      function me(e, t) {
         const i = e.eps.length,
-          a = h(e);
-        return `<div class="slide${0 === t ? " on" : ""}" data-k="${t}">\n      ${le(e) ? de(O(a, "maxresdefault"), "bg", s(a) ? n(a.id, "mqdefault") : "") : `<img class="bg" src="${X(e.poster || n(a.id, "maxresdefault"))}" data-fallback="${e.poster ? "" : n(a.id, "hqdefault")}" alt="">`}\n      <div class="beams-lite"><i></i><i></i><i></i></div>\n      <div class="info">\n        <div class="kicker">${re}${X(e.era ? U(e) : p(e.kind) || "")}</div>\n        <h1>${X(e.era ? g(e.era) : U(e))}</h1>\n        <div class="meta">${e.channel ? `<span>${X(T(e.channel))}</span>` : ""}<span>${X(M(e).slice(0, 4))} ~</span><span class="tag">${A("nVideos", i)}</span></div>\n        ${e.desc ? `<p>${X(y(e))}</p>` : ""}\n        <div class="btns">\n          ${G(e).length ? `<button class="btn play" data-play="${X(e.id)}" data-ep="${G(e)[0]}">${Q.play}${A("play")}</button>` : ""}\n          <button class="btn more" data-open="${X(e.id)}">${Q.info}${A("info")}</button>\n        </div>\n      </div>\n    </div>`;
+          a = S(e);
+        return `<div class="slide${0 === t ? " on" : ""}" data-k="${t}">\n      ${ce(e) ? Oe(s(a, "maxresdefault"), "bg", r(a) ? M(a.id, "mqdefault") : "") : `<img class="bg" src="${n(e.poster || M(a.id, "maxresdefault"))}" data-fallback="${e.poster ? "" : M(a.id, "hqdefault")}" alt="">`}\n      <div class="beams-lite"><i></i><i></i><i></i></div>\n      <div class="info">\n        <div class="kicker">${ge}${n(e.era ? D(e) : m(e.kind) || "")}</div>\n        <h1>${n(e.era ? P(e.era) : D(e))}</h1>\n        <div class="meta">${e.channel ? `<span>${n(y(e.channel))}</span>` : ""}<span>${n(o(e).slice(0, 4))} ~</span><span class="tag">${g("nVideos", i)}</span></div>\n        ${e.desc ? `<p>${n(W(e))}</p>` : ""}\n        <div class="btns">\n          ${ee(e).length ? `<button class="btn play" data-play="${n(e.id)}" data-ep="${ee(e)[0]}">${ae.play}${g("play")}</button>` : ""}\n          <button class="btn more" data-open="${n(e.id)}">${ae.info}${g("info")}</button>\n        </div>\n      </div>\n    </div>`;
       }
-      let Ee = null;
-      function Ke(e) {
-        clearInterval(Ee);
+      let Pe = null;
+      function ue(e) {
+        clearInterval(Pe);
         const t = e.querySelector(".hero");
         if (!t) return;
-        t.querySelectorAll(".bg").forEach(He);
+        t.querySelectorAll(".bg").forEach(xe);
         const i = [...t.querySelectorAll(".slide")],
           a = [...t.querySelectorAll(".hero-dots button")];
         let d = 0;
-        const X = (e) => {
+        const l = (e) => {
           ((d = (e + i.length) % i.length),
             i.forEach((e, t) => e.classList.toggle("on", t === d)),
             a.forEach((e, t) => e.classList.toggle("on", t === d)));
@@ -2237,34 +2965,34 @@
         a.forEach(
           (e, t) =>
             (e.onclick = () => {
-              (X(t), I());
+              (l(t), X());
             }),
         );
-        const I = () => {
-          (clearInterval(Ee),
+        const X = () => {
+          (clearInterval(Pe),
             i.length > 1 &&
-              (Ee = setInterval(() => {
+              (Pe = setInterval(() => {
                 document.hidden ||
-                  l("#player").classList.contains("open") ||
-                  l("#modal").classList.contains("open") ||
-                  X(d + 1);
-              }, ce)));
+                  I("#player").classList.contains("open") ||
+                  I("#modal").classList.contains("open") ||
+                  l(d + 1);
+              }, Le)));
         };
-        ((t.onmouseenter = () => clearInterval(Ee)), (t.onmouseleave = I));
+        ((t.onmouseenter = () => clearInterval(Pe)), (t.onmouseleave = X));
         let n = null,
-          M = 0,
-          N = !1;
+          N = 0,
+          M = !1;
         (t.addEventListener("pointerdown", (e) => {
-          ((n = e.clientX), (M = e.clientY), (N = !1));
+          ((n = e.clientX), (N = e.clientY), (M = !1));
         }),
           t.addEventListener("pointerup", (e) => {
             if (null === n || i.length < 2) return;
             const t = e.clientX - n,
-              a = e.clientY - M;
+              a = e.clientY - N;
             ((n = null),
               Math.abs(t) > 40 &&
                 Math.abs(t) > 1.2 * Math.abs(a) &&
-                ((N = !0), X(d + (t < 0 ? 1 : -1)), I()));
+                ((M = !0), l(d + (t < 0 ? 1 : -1)), X()));
           }),
           t.addEventListener("pointercancel", () => {
             n = null;
@@ -2272,137 +3000,160 @@
           t.addEventListener(
             "click",
             (e) => {
-              N && ((N = !1), e.preventDefault(), e.stopPropagation());
+              M && ((M = !1), e.preventDefault(), e.stopPropagation());
             },
             !0,
           ),
-          I());
+          X());
       }
-      const Ce = 7,
-        Be = 20;
-      function Le() {
-        const e = new Date(Date.now() + 324e5).toISOString().slice(0, 10),
-          i = j(e, 6);
+      const ve = 7,
+        ke = 20;
+      function Te() {
+        const i = new Date(Date.now() + 324e5).toISOString().slice(0, 10),
+          a = le(i, 6),
+          d = (t) =>
+            "eralist" === t.kind ||
+            ("shorts" === t.kind &&
+              !((t) => e.some((e) => e.jp && e.name === t.era))(t)) ||
+            ("stage" === t.kind && !["univ", "limo", "vina"].includes(t.prog)),
+          l = (e) => ye.includes(e.kind) || "nswer-all" === e.id,
+          X = (e) => e.id || e.link || e.title,
+          I = (e) => {
+            return (
+              e.date +
+              " " +
+              (e.at ||
+                (e.tt && /^\d{19}$/.test(e.id)
+                  ? ((t = Number(BigInt(e.id) >> 32n)),
+                    new Date(1e3 * t + 324e5).toISOString().slice(11, 16))
+                  : "18:00"))
+            );
+            var t;
+          },
+          n = new Set();
         return t
-          .filter(
-            (e) =>
-              e.eps?.length &&
-              !((e) =>
-                ge.includes(e.kind) ||
-                "eralist" === e.kind ||
-                ("stage" === e.kind &&
-                  !["univ", "limo", "vina"].includes(e.prog)))(e),
-          )
-          .map((t) => [
-            t,
-            t.eps.filter((t) => t.date >= i && t.date <= e).length,
-          ])
+          .filter((e) => e.eps?.length && !d(e))
+          .sort((e, t) => l(e) - l(t))
+          .map((e) => {
+            const t = e.eps.filter(
+              (e) => e.date >= a && e.date <= i && !n.has(X(e)),
+            );
+            t.forEach((e) => n.add(X(e)));
+            const d = t.reduce((e, t) => (!e || I(t) > I(e) ? t : e), null);
+            return [e, t.length, d, l(e)];
+          })
           .filter(([, e]) => e)
-          .sort((e, t) => N(t[0]).localeCompare(N(e[0])))
-          .slice(0, Be);
+          .sort(
+            (e, t) =>
+              I(t[2]).localeCompare(I(e[2])) || !!e[0].lock - !!t[0].lock,
+          )
+          .slice(0, ke);
       }
-      function Ae() {
-        const i = se();
+      function Ye() {
+        const i = Be();
         let a = "";
         (i.length &&
-          (a += `<section class="hero">${i.map(Se).join("")}\n      ${i.length > 1 ? `<div class="hero-dots">${i.map((e, t) => `<button class="${0 === t ? "on" : ""}" aria-label="${X(U(e))}"></button>`).join("")}</div>` : ""}\n    </section>`),
+          (a += `<section class="hero">${i.map(me).join("")}\n      ${i.length > 1 ? `<div class="hero-dots">${i.map((e, t) => `<button class="${0 === t ? "on" : ""}" aria-label="${n(D(e))}"></button>`).join("")}</div>` : ""}\n    </section>`),
           (a += '<div class="rows">'));
-        const d = Object.entries(ie)
-          .filter(([e]) => E(e))
+        const d = Object.entries(Me)
+          .filter(([e]) => C(e))
           .sort((e, t) => t[1].at - e[1].at)
-          .map(([e]) => Ie(E(e)));
-        a += Me(A("continue"), d);
+          .map(([e]) => he(C(e)));
+        a += Se(g("continue"), d);
         const l = (e) =>
           !e.channel ||
           e.channel.includes(",") ||
           e.channel.includes(e.title) ||
           e.title.includes(e.channel.split(" ")[0])
             ? ""
-            : T(e.channel);
-        ((a += Me(
-          A("recentRow"),
-          Le().map(([e, t]) =>
-            Ie(e, { sub: [l(e), A("newEps", t)].filter(Boolean).join(" · ") }),
+            : y(e.channel);
+        ((a += Se(
+          g("recentRow"),
+          Te().map(([e, t, i, a]) =>
+            he(e, {
+              sub: [l(e) || (a && e.era ? P(e.era) : ""), g("newEps", t)]
+                .filter(Boolean)
+                .join(Ke()),
+              img: a ? s(i) : "",
+            }),
           ),
-          A("recentSub"),
+          g("recentSub"),
         )),
-          (a += Me(
-            A("kind_stagex"),
+          (a += Se(
+            g("kind_stagex"),
             t
               .filter((e) => "stagex" === e.kind)
-              .sort(oe)
-              .map(Ie),
-            A("stagexSub"),
+              .sort(Ce)
+              .map(he),
+            g("stagexSub"),
           )),
-          (a += Me(
+          (a += Se(
             "NMIXX Original",
             t
               .filter((e) => "original" === e.kind)
-              .sort(oe)
-              .map(Ie),
-            A("origSub"),
+              .sort(Ce)
+              .map(he),
+            g("origSub"),
           )),
-          (a += Me(
-            A("kind_tour"),
+          (a += Se(
+            g("kind_tour"),
             t
               .filter((e) => "tour" === e.kind)
-              .sort(oe)
-              .map(Ie),
+              .sort(Ce)
+              .map(he),
           )),
-          (a += Me(
-            A("liveSeries"),
+          (a += Se(
+            g("liveSeries"),
             t
               .filter((e) => "live" === e.kind && !e.diary)
-              .sort(oe)
-              .map(Ie),
+              .sort(Ce)
+              .map(he),
           )),
-          (a += Me(
-            A("diaryRow"),
+          (a += Se(
+            g("diaryRow"),
             t
               .filter((e) => e.diary)
-              .sort(oe)
-              .map(Ie),
+              .sort(Ce)
+              .map(he),
           )),
-          (a += Me(
-            A("kind_fans"),
+          (a += Se(
+            g("kind_fans"),
             t
               .filter((e) => "fans" === e.kind)
-              .sort(oe)
-              .map(Ie),
-            A("fansSub"),
+              .sort(Ce)
+              .map(he),
+            g("fansSub"),
           )));
-        const n = t.filter((e) => "guest" === e.kind || "tv" === e.kind),
+        const X = t.filter((e) => "guest" === e.kind || "tv" === e.kind),
+          I = (e) =>
+            X.flatMap((t) =>
+              (t.eps || [])
+                .map((e, i) => [t, i])
+                .filter(([, i]) => e(t.eps[i].date)),
+            ).sort((e, t) =>
+              t[0].eps[t[1]].date.localeCompare(e[0].eps[e[1]].date),
+            ),
           M = (e) =>
-            n
-              .flatMap((t) =>
-                (t.eps || [])
-                  .map((e, i) => [t, i])
-                  .filter(([, i]) => e(t.eps[i].date)),
-              )
-              .sort((e, t) =>
-                t[0].eps[t[1]].date.localeCompare(e[0].eps[e[1]].date),
-              ),
-          N = (e) =>
-            ge
+            ye
               .map((i) => t.find((t) => t.kind === i && t.era === e))
               .filter(Boolean)
-              .map(Ie);
+              .map(he);
         for (const t of e)
-          a += Me(
-            A("eraRow", t.name),
+          a += Se(
+            g("eraRow", t.name),
             [
-              ...N(t.name),
-              ...M((e) => q(e) === t.name).map(([e, t]) => Xe(e, t)),
+              ...M(t.name),
+              ...I((e) => Xe(e) === t.name).map(([e, t]) => se(e, t)),
             ],
-            I(t.date).slice(0, 7) + " ~",
+            N(t.date).slice(0, 7) + " ~",
             "#/era/" + encodeURIComponent(t.name),
           );
         return (
-          (a += Me(
-            A("preDebut"),
+          (a += Se(
+            g("preDebut"),
             [
-              ...N("데뷔 전"),
-              ...M((e) => e && !q(e)).map(([e, t]) => Xe(e, t)),
+              ...M("데뷔 전"),
+              ...I((e) => e && !Xe(e)).map(([e, t]) => se(e, t)),
             ],
             "",
             "#/era/" + encodeURIComponent("데뷔 전"),
@@ -2411,49 +3162,64 @@
           a
         );
       }
-      function pe(e, t, i, a) {
-        return `<section class="sec">${e ? `<h2>${X(e)}${a ? ` <small>${X(a)}</small>` : ""}</h2>` : ""}\n    ${t.length ? `<div class="grid">${t.join("")}</div>` : `<div class="empty">${X(i)}</div>`}</section>`;
+      function Ue(e, t, i, a) {
+        return `<section class="sec">${e ? `<h2>${n(e)}${a ? ` <small>${n(a)}</small>` : ""}</h2>` : ""}\n    ${t.length ? `<div class="grid">${t.join("")}</div>` : `<div class="empty">${n(i)}</div>`}</section>`;
       }
-      const ge = ["stageall", "shorts", "mv", "nmixxetc"],
-        me = (t) => {
+      const ye = ["stageall", "shorts", "mv", "nmixxetc"],
+        De = (t) => {
           const i = e.findIndex((e) => e.name === t.era);
           return i < 0 ? e.length : i;
         },
-        Pe = (e) => t.filter((t) => t.kind === e).sort((e, t) => me(e) - me(t)),
-        ue = [
-          ["#/web", "webOrig"],
-          ["#/web/guest", "webGuest"],
-        ],
-        ve = (e) =>
-          `<div class="subtabs">${ue.map(([t, i]) => `<a href="${t}" class="${t === e ? "on" : ""}">${A(i)}</a>`).join("")}</div>`;
-      function ke() {
-        const e = t.filter((e) => "original" === e.kind).sort(oe);
-        return `<div class="page">\n    <div class="page-head"><h1>${A("nav_web")}</h1><p>${A("webOrigDesc")}</p>${ve("#/web")}</div>\n    ${pe(
-          `NMIXX Original · ${A("nItems", e.length)}`,
-          e.map((e) => Ie(e)),
+        We = (e) => t.filter((t) => t.kind === e).sort((e, t) => De(e) - De(t));
+      function Fe() {
+        const e = t.filter((e) => "original" === e.kind).sort(Ce);
+        return `<div class="page">\n    <div class="page-head"><h1>${g("nav_original")}</h1><p>${g("webOrigDesc")}</p></div>\n    ${Ue(
+          "NMIXX Original",
+          e.map((e) => he(e)),
           "",
-        )}\n    ${pe(
-          A("kind_tour"),
+          g("nItems", e.length),
+        )}\n    ${Ue(
+          g("kind_tour"),
           t
             .filter((e) => "tour" === e.kind)
-            .sort(oe)
-            .map((e) => Ie(e)),
+            .sort(Ce)
+            .map((e) => he(e)),
           "",
-        )}\n    ${pe(
-          A("kind_nmixxetc"),
-          Pe("nmixxetc").map((e) => ne(e)),
-          "",
-        )}\n  </div>`;
-      }
-      function Ye() {
-        const e = t.filter((e) => "guest" === e.kind).sort(oe);
-        return `<div class="page">\n    <div class="page-head"><h1>${A("nav_web")}</h1><p>${A("webGuestDesc")}</p>${ve("#/web/guest")}</div>\n    ${pe(
-          `${A("webGuest")} · ${A("nItems", e.length)}`,
-          e.map((e) => Ie(e)),
+        )}\n    ${Ue(
+          g("kind_nmixxetc"),
+          We("nmixxetc").map((e) => re(e)),
           "",
         )}\n  </div>`;
       }
-      const Te = [
+      function be() {
+        const e = t.filter((e) => "guest" === e.kind).sort(Ce);
+        return `<div class="page">\n    <div class="page-head"><h1>${g("nav_web")}</h1><p>${g("webGuestDesc")}</p></div>\n    ${Ue(
+          g("webGuest"),
+          e.map((e) => he(e)),
+          "",
+          g("nItems", e.length),
+        )}\n  </div>`;
+      }
+      function Re() {
+        const e = t.filter((e) => "nswer" === e.kind),
+          i = e.filter((e) => "nswer-all" === e.id),
+          a = e.filter((e) => "nswer-all" !== e.id).sort(Ce);
+        return `<div class="page">\n    <div class="page-head"><h1>${g("nav_club")}</h1></div>\n    <div class="linknote">${ae.ext}<div><b>${n(g("clubLinkOnly"))}</b><span>${n(g("clubLinkOnlySub"))}</span></div></div>\n    ${Ue(
+          g("kind_fans"),
+          t
+            .filter((e) => "fans" === e.kind)
+            .sort(Ce)
+            .map(he),
+          g("liveEmpty"),
+          g("fansSub"),
+        )}\n    ${Ue(
+          "NSWER JAPAN",
+          [...i, ...a].map((e) => he(e)),
+          "",
+          g("nswerSub"),
+        )}\n  </div>`;
+      }
+      const He = [
         "all",
         "inkigayo",
         "musiccore",
@@ -2469,105 +3235,105 @@
         "etc",
         "mv",
       ].map((e) => [e]);
-      function Ue(e = "all") {
-        const i = Te.filter(
+      function we(e = "all") {
+        const i = He.filter(
             ([e]) =>
               "all" === e ||
               "mv" === e ||
               t.some((t) => "stage" === t.kind && t.prog === e),
           ),
-          a = `<div class="page-head"><h1>${A("nav_stage")}</h1><p>${A("stageDesc")}</p>\n    <div class="subtabs">${i.map(([t]) => `<a href="#/stage${"all" === t ? "" : "/" + t}" class="${t === e ? "on" : ""}">${A("stab_" + t)}</a>`).join("")}</div></div>`;
+          a = `<div class="page-head"><h1>${g("nav_stage")}</h1><p>${g("stageDesc")}</p>\n    <div class="subtabs">${i.map(([t]) => `<a href="#/stage${"all" === t ? "" : "/" + t}" class="${t === e ? "on" : ""}">${g("stab_" + t)}</a>`).join("")}</div></div>`;
         let d;
         if ("all" === e)
           d =
-            pe(
-              A("kind_stagex"),
+            Ue(
+              g("kind_stagex"),
               t
                 .filter((e) => "stagex" === e.kind)
-                .sort(oe)
-                .map((e) => Ie(e)),
+                .sort(Ce)
+                .map((e) => he(e)),
               "",
             ) +
-            pe(
-              A("stageAllSec"),
-              Pe("stageall").map((e) => ne(e)),
+            Ue(
+              g("stageAllSec"),
+              We("stageall").map((e) => re(e)),
               "",
             );
         else if ("mv" === e)
-          d = pe(
-            A("kind_mv"),
-            Pe("mv").map((e) => ne(e)),
+          d = Ue(
+            g("kind_mv"),
+            We("mv").map((e) => re(e)),
             "",
           );
         else if ("limo" === e)
-          d = pe(
+          d = Ue(
             "",
             t
               .filter((e) => "limo" === e.prog)
-              .sort(oe)
-              .map((e) => Ie(e)),
-            A("noStage"),
+              .sort(Ce)
+              .map((e) => he(e)),
+            g("noStage"),
           );
         else if ("univ" === e)
           d =
-            `<p class="note">${X(A("univNote"))}</p>` +
-            pe(
+            `<p class="note">${n(g("univNote"))}</p>` +
+            Ue(
               "",
               [
                 ...t
                   .filter((e) => "univ" === e.prog && "stage" === e.kind)
-                  .sort(oe),
+                  .sort(Ce),
                 ...t.filter((e) => "univx" === e.kind),
-              ].map((e) => Ie(e)),
-              A("noStage"),
+              ].map((e) => he(e)),
+              g("noStage"),
             );
         else {
-          d = pe(
+          d = Ue(
             "",
             ((i) =>
               t
                 .filter(
                   (t) => "stage" === t.kind && t.prog === e && t.ftype === i,
                 )
-                .sort((e, t) => me(e) - me(t)))("stage").map((e) => ne(e)),
-            A("noStage"),
+                .sort((e, t) => De(e) - De(t)))("stage").map((e) => re(e)),
+            g("noStage"),
           );
         }
         return `<div class="page">${a}${d}</div>`;
       }
-      function ye() {
-        return `<div class="page">\n    <div class="page-head"><h1>${A("nav_shorts")}</h1><p>${A("shortsDesc")}</p></div>\n    ${pe(
-          A("kind_shortsx"),
+      function fe() {
+        return `<div class="page">\n    <div class="page-head"><h1>${g("nav_shorts")}</h1><p>${g("shortsDesc")}</p></div>\n    ${Ue(
+          g("kind_shortsx"),
           t
             .filter((e) => "shortsx" === e.kind && !e.unit && !e.chal)
-            .map((e) => Ie(e)),
+            .map((e) => he(e)),
           "",
-        )}\n    ${pe(
-          A("shortsUnitSec"),
-          t.filter((e) => "shortsx" === e.kind && e.unit).map((e) => Ie(e)),
+        )}\n    ${Ue(
+          g("shortsUnitSec"),
+          t.filter((e) => "shortsx" === e.kind && e.unit).map((e) => he(e)),
           "",
-          A("shortsUnitSub"),
-        )}\n    ${pe(
-          A("shortsChalSec"),
-          t.filter((e) => "shortsx" === e.kind && e.chal).map((e) => Ie(e)),
+          g("shortsUnitSub"),
+        )}\n    ${Ue(
+          g("shortsChalSec"),
+          t.filter((e) => "shortsx" === e.kind && e.chal).map((e) => he(e)),
           "",
-        )}\n    ${pe(
-          A("shortsEraSec"),
-          Pe("shorts").map((e) => ne(e)),
-          A("shortsEmpty"),
+        )}\n    ${Ue(
+          g("shortsEraSec"),
+          We("shorts").map((e) => re(e)),
+          g("shortsEmpty"),
         )}\n  </div>`;
       }
-      function De() {
-        return `<div class="page">\n    <div class="page-head"><h1>${A("nav_tv")}</h1><p>${A("tvDesc")}</p></div>\n    ${pe(
+      function Je() {
+        return `<div class="page">\n    <div class="page-head"><h1>${g("nav_tv")}</h1><p>${g("tvDesc")}</p></div>\n    ${Ue(
           "",
           t
             .filter((e) => "tv" === e.kind)
-            .sort(oe)
-            .map(Ie),
-          A("tvEmpty"),
+            .sort(Ce)
+            .map(he),
+          g("tvEmpty"),
         )}\n  </div>`;
       }
-      function We() {
+      function _e() {
         const e = String(new Date().getFullYear()),
           i = new Set(),
           a = [],
@@ -2584,115 +3350,118 @@
           a.sort((e, t) =>
             t[0].eps[t[1]].date.localeCompare(e[0].eps[e[1]].date),
           ),
-          Me(
-            A("yearLive", e),
-            a.map(([e, t]) => Xe(e, t)),
-            A("yearLiveSub", a.length),
+          Se(
+            g("yearLive", e),
+            a.map(([e, t]) => se(e, t)),
+            g("yearLiveSub", a.length),
           )
         );
       }
-      function Fe() {
-        return `<div class="page">\n    <div class="page-head"><h1>${A("nav_live")}</h1><p>${A("liveDesc")}</p></div>\n    ${pe(
-          A("kind_fans"),
+      function Ve() {
+        return `<div class="page">\n    <div class="page-head"><h1>${g("nav_live")}</h1><p>${g("liveDesc")}</p></div>\n    ${Ue(
+          g("kind_fans"),
           t
             .filter((e) => "fans" === e.kind)
-            .sort(oe)
-            .map(Ie),
-          A("liveEmpty"),
-        )}\n    <div class="sec">${We()}</div>\n    ${pe(
-          A("liveSeries"),
+            .sort(Ce)
+            .map(he),
+          g("liveEmpty"),
+        )}\n    <div class="sec">${_e()}</div>\n    ${Ue(
+          g("liveSeries"),
           t
             .filter((e) => "live" === e.kind && !e.diary)
-            .sort(oe)
-            .map(Ie),
-          A("seriesEmpty"),
-        )}\n    ${pe(
-          A("diaryRow"),
+            .sort(Ce)
+            .map(he),
+          g("seriesEmpty"),
+        )}\n    ${Ue(
+          g("diaryRow"),
           t
             .filter((e) => e.diary)
-            .sort(oe)
-            .map(Ie),
-          A("liveEmpty"),
+            .sort(Ce)
+            .map(he),
+          g("liveEmpty"),
         )}\n  </div>`;
       }
-      function be(e) {
+      function Ge(e) {
         const t = e.eps?.length || 0,
-          i = ie[e.id],
+          i = Me[e.id],
           a =
-            i && t && (!e.solo || G(e).includes(i.ep))
+            i && t && (!e.solo || ee(e).includes(i.ep))
               ? Math.min(i.ep, t - 1)
-              : G(e)[0] || 0,
+              : ee(e)[0] || 0,
           d = (e.links || [])
             .map(
               (e) =>
-                `<a class="btn ext" href="${X(e.url)}" target="_blank" rel="noopener">${X(A("watchOn", u(e.label)))} ${Q.ext}</a>`,
+                `<a class="btn ext" href="${n(e.url)}" target="_blank" rel="noopener">${n(g("watchOn", k(e.label)))} ${ae.ext}</a>`,
             )
             .join(""),
-          N = x(e).length
-            ? `<a class="btn ext" href="${X(Z(e))}" target="_blank" rel="noopener" title="${X(A("ytTip"))}">${X(A("watchOn", u("유튜브")))} ${Q.ext}</a>`
+          l = te(e).length
+            ? `<a class="btn ext" href="${n(ie(e))}" target="_blank" rel="noopener" title="${n(g("ytTip"))}">${n(g("watchOn", k("유튜브")))} ${ae.ext}</a>`
             : "",
-          o =
+          X =
             "tv" !== e.kind ||
             (e.links || []).length ||
             e.eps?.some((e) => e.link)
               ? ""
-              : `<span class="btn ext" aria-disabled="true">${A("noLink")}</span>`,
-          r = G(e).length > 0,
-          S = e.poster || (t ? O(h(e), "maxresdefault") : ""),
+              : `<span class="btn ext" aria-disabled="true">${g("noLink")}</span>`,
+          O = ee(e).length > 0,
+          c = e.poster || (t ? s(S(e), "maxresdefault") : ""),
           E = [
-            `<span>${X(p(e.kind) || "")}</span>`,
-            e.channel ? `<span>${X(T(e.channel))}</span>` : "",
-            M(e) ? `<span>${X(I(M(e)))} ~</span>` : "",
+            `<span>${n(m(e.kind) || "")}</span>`,
+            e.channel && y(e.channel) !== m(e.kind)
+              ? `<span>${n(y(e.channel))}</span>`
+              : "",
+            o(e) ? `<span>${n(N(o(e)))} ~</span>` : "",
             e.era
-              ? `<span class="tag">${X(A("eraRow", g(e.era)))}</span>`
-              : ("guest" !== e.kind && "tv" !== e.kind) || !q(M(e))
+              ? `<span class="tag">${n(g("eraRow", P(e.era)))}</span>`
+              : ("guest" !== e.kind && "tv" !== e.kind) || !Xe(o(e))
                 ? ""
-                : `<span class="tag">${X(q(M(e)))}</span>`,
+                : `<span class="tag">${n(Xe(o(e)))}</span>`,
           ].join("");
-        ((l("#sheet").innerHTML =
-          `\n    <button class="close" id="mClose" aria-label="${A("close")}">${Q.close}</button>\n    <div class="s-hero${e.lock ? " locked" : ""}">\n      ${le(e) ? de(S, "", s(h(e)) ? n(h(e).id, "mqdefault") : "") : S ? `<img src="${X(S)}" alt="" data-fallback="${t && s(h(e)) && !e.poster ? n(h(e).id, "hqdefault") : ""}">` : '<div class="ph"></div>'}\n      <div class="info">\n        <h1>${X(U(e))}</h1>\n        <div class="btns">\n          ${r ? `<button class="btn play" data-play="${X(e.id)}" data-ep="${a}">${Q.play}${A(i ? "resume" : "tv" === e.kind ? "clipPlay" : "play")}</button>` : ""}\n          ${d}${o}${N}\n        </div>\n      </div>\n    </div>\n    <div class="s-body">\n      <div class="meta">${E}</div>\n      ${e.desc ? `<p class="desc">${X(y(e))}</p>` : ""}\n      ${
+        ((I("#sheet").innerHTML =
+          `\n    <button class="close" id="mClose" aria-label="${g("close")}">${ae.close}</button>\n    <div class="s-hero${e.lock ? " locked" : ""}${"nswer" === e.kind ? " nsw" : ""}">\n      ${ce(e) ? Oe(c, "", r(S(e)) ? M(S(e).id, "mqdefault") : "") : c ? `<img src="${n(c)}" alt="" data-fallback="${t && r(S(e)) && !e.poster ? M(S(e).id, "hqdefault") : ""}">` : '<div class="ph"></div>'}\n      <div class="info">\n        <h1>${n(D(e))}</h1>\n        <div class="btns">\n          ${O ? `<button class="btn play" data-play="${n(e.id)}" data-ep="${a}">${ae.play}${g(i ? "resume" : "tv" === e.kind ? "clipPlay" : "play")}</button>` : ""}\n          ${d}${X}${l}\n        </div>\n      </div>\n    </div>\n    <div class="s-body">\n      <div class="meta">${E}</div>\n      ${e.desc ? `<p class="desc">${n(W(e))}</p>` : ""}\n      ${
             t
-              ? `<div class="eps-head"><h3>${A("live" === e.kind || "fans" === e.kind ? "replays" : "eps")} <span>${A("nItems", e.solo ? V(e).length : t)}</span></h3>\n          ${t > 1 ? `<button class="sort" id="sortBtn" title="${A("new" === w ? "tipNew" : "tipOld")}">${A("new" === w ? "sortNew" : "sortOld")}</button>` : ""}</div>${_(e)}\n        ${V(
+              ? `<div class="eps-head"><h3>${g("live" === e.kind || "fans" === e.kind ? "replays" : "eps")} <span>${g("nItems", e.solo ? $(e).length : t)}</span></h3>\n          ${t > 1 ? `<button class="sort" id="sortBtn" title="${g("new" === Z ? "tipNew" : "tipOld")}">${g("new" === Z ? "sortNew" : "sortOld")}</button>` : ""}</div>${q(e)}\n        ${$(
                   e,
                 )
                   .map((t) => {
-                    const a = e.eps[t],
-                      d = c(a),
-                      l = u(a.via || (a.x ? "유튜브" : "")),
-                      n = [I(a.date), T(a.ch), d ? A("watchOn", l) : ""]
+                    const a = e.eps[t];
+                    if (a.ntag) return qe(a, N(a.date));
+                    const d = h(a),
+                      l = k(a.via || (a.x ? "유튜브" : "")),
+                      X = [N(a.date), y(a.ch), d ? g("watchOn", l) : ""]
                         .filter(Boolean)
-                        .join(" · "),
-                      M = `<div class="t${a.lock ? " locked" : ""}">${a.v && !a.link ? de(O(a), "") : `<img src="${X(O(a))}" alt="" loading="lazy">`}${a.lock ? `<div class="lock">${Q.lock}</div>` : ""}<div class="pi">${d ? Q.ext : Q.play}</div></div>\n            <div><b>${X(a.title)}</b><span>${X(n)}${d ? " ↗" : ""}</span></div>`;
+                        .join(Ke()),
+                      I = `<div class="t${a.lock ? " locked" : ""}">${a.v && !a.link ? Oe(s(a), "") : `<img src="${n(s(a))}" alt="" loading="lazy">`}${a.lock ? `<div class="lock">${ae.lock}</div>` : ""}<div class="pi">${d ? ae.ext : ae.play}</div></div>\n            <div><b>${n(a.title)}</b><span>${n(X)}${d ? " ↗" : ""}</span></div>`;
                     return d
-                      ? `<a class="ep" href="${X(d)}" target="_blank" rel="noopener" title="${X(a.x ? A("blockedOpen") : A("openOn", l))}">${M}</a>`
-                      : `<button class="ep${i && i.ep === t ? " now" : ""}" data-play="${X(e.id)}" data-ep="${t}">${M}</button>`;
+                      ? `<a class="ep" href="${n(d)}" target="_blank" rel="noopener" title="${n(a.x ? g("blockedOpen") : g("openOn", l))}">${I}</a>`
+                      : `<button class="ep${i && i.ep === t ? " now" : ""}" data-play="${n(e.id)}" data-ep="${t}">${I}</button>`;
                   })
                   .join("")}`
               : ""
           }\n    </div>`),
-          l("#sheet").querySelectorAll(".s-hero img").forEach(He),
-          (l("#mClose").onclick = fe));
-        const K = l("#sortBtn");
+          I("#sheet").querySelectorAll(".s-hero img").forEach(xe),
+          (I("#mClose").onclick = Qe));
+        const K = I("#sortBtn");
         (K &&
           (K.onclick = () => {
-            const t = l("#modal").scrollTop;
-            (R("new" === w ? "old" : "new"),
-              be(e),
-              (l("#modal").scrollTop = t));
+            const t = I("#modal").scrollTop;
+            (z("new" === Z ? "old" : "new"),
+              Ge(e),
+              (I("#modal").scrollTop = t));
           }),
-          l("#sheet")
+          I("#sheet")
             .querySelectorAll(".mchip")
             .forEach(
               (t) =>
                 (t.onclick = () => {
-                  const i = l("#modal").scrollTop;
-                  ((f = t.dataset.mem || null),
-                    be(e),
-                    (l("#modal").scrollTop = i));
+                  const i = I("#modal").scrollTop;
+                  ((Q = t.dataset.mem || null),
+                    Ge(e),
+                    (I("#modal").scrollTop = i));
                 }),
             ));
       }
-      function He(e) {
+      function xe(e) {
         if (!e || !e.dataset.fallback) return;
         const t = () => {
           e.dataset.fallback &&
@@ -2704,40 +3473,48 @@
             e.naturalWidth <= 120 && t();
           }));
       }
-      let we = "#/";
-      function Re(e) {
-        const t = E(e);
+      let Ze = "#/";
+      function ze(e) {
+        const t = C(e);
         t &&
-          (be(t),
-          l("#modal").classList.add("open"),
-          l("#modal").setAttribute("aria-hidden", "false"),
-          (l("#modal").scrollTop = 0),
+          (Ge(t),
+          I("#modal").classList.add("open"),
+          I("#modal").setAttribute("aria-hidden", "false"),
+          (I("#modal").scrollTop = 0),
           document.body.classList.add("lock"));
       }
-      function fe() {
-        location.hash.startsWith("#/title/") ? (location.hash = we) : Je();
+      function Qe() {
+        location.hash.startsWith("#/title/") ? (location.hash = Ze) : je();
       }
-      function Je() {
-        (l("#modal").classList.remove("open"),
-          l("#modal").setAttribute("aria-hidden", "true"),
-          l("#player").classList.contains("open") ||
+      function je() {
+        (I("#modal").classList.remove("open"),
+          I("#modal").setAttribute("aria-hidden", "true"),
+          I("#player").classList.contains("open") ||
             document.body.classList.remove("lock"));
       }
-      function _e(e, t) {
-        const i = e.eps[t],
-          a = c(i),
-          d = u(i.via || (i.x ? "유튜브" : "")),
-          l = i.from ? E(i.from) : e,
-          n = [I(i.date), l ? U(l) : "", a ? A("watchOn", d) : ""]
-            .filter(Boolean)
-            .join(" · "),
-          M = ie[e.id],
-          N = `<div class="t${i.lock ? " locked" : ""}">${i.v && !i.link ? de(O(i), "") : `<img src="${X(O(i))}" alt="" loading="lazy">`}${i.lock ? `<div class="lock">${Q.lock}</div>` : ""}<div class="pi">${a ? Q.ext : Q.play}</div></div>\n    <div><b>${X(i.title)}</b><span>${X(n)}${a ? " ↗" : ""}</span></div>`;
-        return a
-          ? `<a class="ep" href="${X(a)}" target="_blank" rel="noopener" title="${X(i.x ? A("blockedOpen") : A("openOn", d))}">${N}</a>`
-          : `<button class="ep${M && M.ep === t ? " now" : ""}" data-play="${X(e.id)}" data-ep="${t}">${N}</button>`;
+      function qe(e, t) {
+        const i = `<div class="t locked nsw"><div class="lock">${ae.lock}</div><span class="badge ntag ${e.ntag}">${n(g("ntag_" + e.ntag))}</span><div class="pi">${ae.ext}</div></div>`;
+        return e.link2
+          ? `<div class="ep two"><a class="t-link" href="${n(e.link)}" target="_blank" rel="noopener" title="${n(g("openOn", e.via))}">${i}</a>\n    <div><b>${n(_(e.tr, e.title))}</b><span>${n(t)}</span>\n    <span class="nlinks"><a href="${n(e.link)}" target="_blank" rel="noopener">PC ↗</a><a href="${n(e.link2)}" target="_blank" rel="noopener">${n(g("ntag_m"))} ↗</a></span></div></div>`
+          : `<a class="ep" href="${n(e.link)}" target="_blank" rel="noopener" title="${n(g("openOn", e.via))}">${i}\n    <div><b>${n(_(e.tr, e.title))}</b><span>${n([t, g("watchOn", e.via)].filter(Boolean).join(Ke()))} ↗</span></div></a>`;
       }
-      function Ve(e, t, i) {
+      function $e(e, t) {
+        const i = e.eps[t],
+          a = h(i),
+          d = k(i.via || (i.x ? "유튜브" : "")),
+          l = i.from ? C(i.from) : e;
+        if (i.ntag)
+          return qe(i, [N(i.date), l ? D(l) : ""].filter(Boolean).join(Ke()));
+        const X = [N(i.date), l ? D(l) : "", a ? g("watchOn", d) : ""]
+            .filter(Boolean)
+            .join(Ke()),
+          I = Me[e.id],
+          M = `<div class="t${i.lock ? " locked" : ""}">${i.v && !i.link ? Oe(s(i), "") : `<img src="${n(s(i))}" alt="" loading="lazy">`}${i.lock ? `<div class="lock">${ae.lock}</div>` : ""}<div class="pi">${a ? ae.ext : ae.play}</div></div>\n    <div><b>${n(i.title)}</b><span>${n(X)}${a ? " ↗" : ""}</span></div>`;
+        return a
+          ? `<a class="ep" href="${n(a)}" target="_blank" rel="noopener" title="${n(i.x ? g("blockedOpen") : g("openOn", d))}">${M}</a>`
+          : `<button class="ep${I && I.ep === t ? " now" : ""}" data-play="${n(e.id)}" data-ep="${t}">${M}</button>`;
+      }
+      function et(e, t, i) {
         if (t <= 1) return "";
         const a = (e, t, a, d) =>
           `<button ${i}="${e}" class="${a ? "on" : ""}"${d ? " disabled" : ""}>${t}</button>`;
@@ -2752,45 +3529,47 @@
           `<nav class="pager">${X}</nav>`
         );
       }
-      const Ge = 20;
-      let xe = !1,
-        Ze = 0;
-      function Qe(t) {
-        const i = K(t, xe),
-          a = V(i),
-          d = Math.max(1, Math.ceil(a.length / Ge));
-        Ze = Math.min(Ze, d - 1);
+      const tt = 20;
+      let it = !1,
+        at = 0;
+      function dt(t) {
+        const i = A(t, it),
+          a = $(i),
+          d = Math.max(1, Math.ceil(a.length / tt));
+        at = Math.min(at, d - 1);
         const l = e.find((e) => e.name === t);
-        return `<div class="page"><div class="page-head"><h1>${X(U(i))}</h1>\n      <p>${l ? X(I(l.date).slice(0, 7)) + " ~ · " : ""}${X(A("nVideos", a.length))}</p>\n      <div class="list-tools">\n        <label class="chk"><input type="checkbox" id="eraShorts"${xe ? " checked" : ""}>${X(A("inclShorts"))}</label>\n        ${a.length > 1 ? `<button class="sort" id="eraSort" title="${X(A("new" === w ? "tipNew" : "tipOld"))}">${A("new" === w ? "sortNew" : "sortOld")}</button>` : ""}\n      </div></div>\n    ${
+        return `<div class="page"><div class="page-head"><h1>${n(D(i))}</h1>\n      <p>${l ? `<span>${n(N(l.date).slice(0, 7))} ~</span><span class="gap">` : "<span>"}${n(g("nVideos", a.length))}</span></p>\n      <div class="list-tools">\n        <label class="chk"><input type="checkbox" id="eraShorts"${it ? " checked" : ""}>${n(g("inclShorts"))}</label>\n        ${a.length > 1 ? `<button class="sort" id="eraSort" title="${n(g("new" === Z ? "tipNew" : "tipOld"))}">${g("new" === Z ? "sortNew" : "sortOld")}</button>` : ""}\n      </div></div>\n    ${
           a.length
             ? `<div class="elist">${a
-                .slice(Ze * Ge, (Ze + 1) * Ge)
-                .map((e) => _e(i, e))
-                .join("")}</div>${Ve(Ze, d, "data-erp")}`
-            : `<div class="empty">${X(A("noResults"))}</div>`
+                .slice(at * tt, (at + 1) * tt)
+                .map((e) => $e(i, e))
+                .join("")}</div>${et(at, d, "data-erp")}`
+            : `<div class="empty">${n(g("noResults"))}</div>`
         }\n  </div>`;
       }
-      const ze = 10,
-        je = {
+      const lt = 10,
+        Xt = {
           home: null,
-          web: ["original", "tour", "nmixxetc", "guest"],
+          original: ["original", "tour", "nmixxetc"],
+          web: ["guest"],
+          club: ["fans", "nswer"],
           tv: ["tv"],
           stage: ["stage", "stagex", "univx", "mv"],
           live: ["live", "fans"],
           shorts: ["shorts", "shortsx"],
         };
-      let qe = "",
-        $e = 0;
-      const et = (e) =>
+      let It = "",
+        nt = 0;
+      const Nt = (e) =>
         String(e || "")
           .toLowerCase()
           .normalize("NFC");
-      function tt() {
-        if (we.startsWith("#/era/")) {
-          const e = K(decodeURIComponent(we.slice(6)), xe);
+      function Mt() {
+        if (Ze.startsWith("#/era/")) {
+          const e = A(decodeURIComponent(Ze.slice(6)), it);
           return e.eps.map((t, i) => [e, i]);
         }
-        const e = je[dt[we][1]],
+        const e = Xt[ct[Ze][1]],
           i = new Set(),
           a = [];
         for (const d of t)
@@ -2802,249 +3581,259 @@
             });
         return a;
       }
-      function it() {
-        const e = et(qe.trim()),
-          t = tt()
+      function ot() {
+        const e = Nt(It.trim()),
+          t = Mt()
             .filter(
               ([t, i]) =>
-                et(t.eps[i].title).includes(e) ||
-                et(
+                Nt(t.eps[i].title).includes(e) ||
+                Nt(
                   ((e, t) =>
                     t.from
-                      ? U(E(t.from)) + " " + E(t.from).title
-                      : U(e) + " " + e.title)(t, t.eps[i]),
-                ).includes(e),
+                      ? D(C(t.from)) + " " + C(t.from).title
+                      : D(e) + " " + e.title)(t, t.eps[i]),
+                ).includes(e) ||
+                (t.eps[i].tr && Nt(_(t.eps[i].tr, "")).includes(e)),
             )
             .sort((e, t) =>
               t[0].eps[t[1]].date.localeCompare(e[0].eps[e[1]].date),
             ),
-          i = Math.max(1, Math.ceil(t.length / ze));
-        $e = Math.min($e, i - 1);
-        const a = we.startsWith("#/era/")
-          ? A("eraRow", g(decodeURIComponent(we.slice(6))))
-          : A("nav_" + dt[we][1]);
-        ((l("#main").innerHTML =
-          `<div class="page"><div class="page-head"><h1>${X(a)}</h1><p>${X(A("searchRes", { q: qe.trim(), n: t.length }))}</p></div>\n    ${
+          i = Math.max(1, Math.ceil(t.length / lt));
+        nt = Math.min(nt, i - 1);
+        const a = Ze.startsWith("#/era/")
+          ? g("eraRow", P(decodeURIComponent(Ze.slice(6))))
+          : g("nav_" + ct[Ze][1]);
+        ((I("#main").innerHTML =
+          `<div class="page"><div class="page-head"><h1>${n(a)}</h1><p>${n(g("searchRes", { q: It.trim(), n: t.length }))}</p></div>\n    ${
             t.length
               ? `<div class="elist">${t
-                  .slice($e * ze, ($e + 1) * ze)
-                  .map(([e, t]) => _e(e, t))
-                  .join("")}</div>${Ve($e, i, "data-qp")}`
-              : `<div class="empty">${X(A("noResults"))}</div>`
+                  .slice(nt * lt, (nt + 1) * lt)
+                  .map(([e, t]) => $e(e, t))
+                  .join("")}</div>${et(nt, i, "data-qp")}`
+              : `<div class="empty">${n(g("noResults"))}</div>`
           }\n  </div>`),
-          (lt = "search"));
+          (st = "search"));
       }
-      function at() {
-        qe.trim() ? it() : ((lt = ""), It(we));
+      function Ot() {
+        It.trim() ? ot() : ((st = ""), rt(Ze));
       }
-      (l("#q").addEventListener("input", (e) => {
-        ((qe = e.target.value), ($e = 0), at(), window.scrollTo(0, 0));
+      (I("#q").addEventListener("input", (e) => {
+        ((It = e.target.value), (nt = 0), Ot(), window.scrollTo(0, 0));
       }),
-        l("#q").addEventListener("keydown", (e) => {
+        I("#q").addEventListener("keydown", (e) => {
           "Escape" === e.key &&
-            qe &&
-            (e.stopPropagation(), (e.target.value = qe = ""), at());
+            It &&
+            (e.stopPropagation(), (e.target.value = It = ""), Ot());
         }),
         document.addEventListener("change", (e) => {
           "eraShorts" === e.target.id &&
-            ((xe = e.target.checked), (Ze = 0), at());
+            ((it = e.target.checked), (at = 0), Ot());
         }));
-      const dt = {
-        "#/": [Ae, "home"],
-        "#/web": [ke, "web"],
-        "#/web/guest": [Ye, "web"],
-        "#/tv": [De, "tv"],
-        "#/stage": [() => Ue("all"), "stage"],
-        "#/live": [Fe, "live"],
-        "#/shorts": [ye, "shorts"],
+      const ct = {
+        "#/": [Ye, "home"],
+        "#/original": [Fe, "original"],
+        "#/web": [be, "web"],
+        "#/web/guest": [be, "web"],
+        "#/club": [Re, "club"],
+        "#/tv": [Je, "tv"],
+        "#/stage": [() => we("all"), "stage"],
+        "#/live": [Ve, "live"],
+        "#/shorts": [fe, "shorts"],
       };
-      Te.forEach(([e]) => {
-        "all" !== e && (dt["#/stage/" + e] = [() => Ue(e), "stage"]);
+      He.forEach(([e]) => {
+        "all" !== e && (ct["#/stage/" + e] = [() => we(e), "stage"]);
       });
-      let lt = "";
-      function Xt() {
+      let st = "";
+      function ht() {
         const e = location.hash || "#/";
-        if ((Mt(e.slice(1) || "/"), e.startsWith("#/title/")))
-          return (lt || It(we), void Re(decodeURIComponent(e.slice(8))));
-        Je();
-        const t = dt[e] || e.startsWith("#/era/") ? e : "#/";
-        (t !== we && (($e = 0), (Ze = 0)),
-          (we = t),
-          qe.trim()
-            ? (it(), window.scrollTo(0, 0))
-            : lt !== we && (It(we), window.scrollTo(0, 0)));
+        if ((Et(e.slice(1) || "/"), e.startsWith("#/title/")))
+          return (st || rt(Ze), void ze(decodeURIComponent(e.slice(8))));
+        je();
+        const t = ct[e] || e.startsWith("#/era/") ? e : "#/";
+        (t !== Ze && ((nt = 0), (at = 0)),
+          (Ze = t),
+          It.trim()
+            ? (ot(), window.scrollTo(0, 0))
+            : st !== Ze && (rt(Ze), window.scrollTo(0, 0)));
       }
-      function It(e) {
-        const [t, i] = dt[e] || [
-            () => Qe(decodeURIComponent(e.slice(6))),
+      function rt(e) {
+        const [t, i] = ct[e] || [
+            () => dt(decodeURIComponent(e.slice(6))),
             "home",
           ],
-          a = l("#main");
+          a = I("#main");
         ((a.innerHTML = t()),
-          Ne(a),
-          Ke(a),
+          Ee(a),
+          ue(a),
           document
             .querySelectorAll("#nav a")
-            .forEach((e) => e.classList.toggle("on", e.dataset.nav === i)),
-          (lt = e));
+            .forEach((e) => e.classList.toggle("on", e.dataset.nav === i)));
+        const d = I("#nav"),
+          l = d.querySelector("a.on");
+        if (l && d.scrollWidth > d.clientWidth) {
+          const e = d.getBoundingClientRect(),
+            t = l.getBoundingClientRect();
+          d.scrollLeft += t.left - e.left - (e.width - t.width) / 2;
+        }
+        st = e;
       }
-      (window.addEventListener("hashchange", Xt),
+      (window.addEventListener("hashchange", ht),
         window.addEventListener(
           "scroll",
-          () => l("#top").classList.toggle("solid", window.scrollY > 40),
+          () => I("#top").classList.toggle("solid", window.scrollY > 40),
           { passive: !0 },
         ),
         document.addEventListener("click", (e) => {
           const t = e.target.closest("[data-play]");
-          if (t) return void Pt(t.dataset.play, +(t.dataset.ep || 0));
+          if (t) return void Wt(t.dataset.play, +(t.dataset.ep || 0));
           const i = e.target.closest("[data-open]");
           if (i && i.dataset.open.startsWith("era:"))
             return void (location.hash =
-              "#/era/" + encodeURIComponent(E(i.dataset.open).era));
+              "#/era/" + encodeURIComponent(C(i.dataset.open).era));
           if (i)
             return void (location.hash =
               "#/title/" + encodeURIComponent(i.dataset.open));
           const a = e.target.closest("[data-qp]"),
             d = e.target.closest("[data-erp]");
           return a
-            ? (($e = +a.dataset.qp), it(), void window.scrollTo(0, 0))
+            ? ((nt = +a.dataset.qp), ot(), void window.scrollTo(0, 0))
             : d
-              ? ((Ze = +d.dataset.erp), at(), void window.scrollTo(0, 0))
+              ? ((at = +d.dataset.erp), Ot(), void window.scrollTo(0, 0))
               : e.target.closest("#eraSort")
-                ? (R("new" === w ? "old" : "new"), (Ze = 0), void at())
-                : void (e.target === l("#modal") && fe());
+                ? (z("new" === Z ? "old" : "new"), (at = 0), void Ot())
+                : void (e.target === I("#modal") && Qe());
         }),
         document.addEventListener("keydown", (e) => {
           "Escape" === e.key &&
-            (l("#player").classList.contains("open")
-              ? xt()
-              : l("#modal").classList.contains("open") && fe());
+            (I("#player").classList.contains("open")
+              ? ii()
+              : I("#modal").classList.contains("open") && Qe());
         }));
-      const nt = "nmixx-archive",
-        Mt = (e, t, i) => {
+      const St = "nmixx-archive",
+        Et = (e, t, i) => {
           try {
             window.goatcounter?.count?.({ path: e, title: t, event: !!i });
           } catch {}
         };
-      if (nt) {
+      if (St) {
         const e = document.createElement("script");
         ((e.async = !0),
           (e.src = "https://gc.zgo.at/count.js"),
-          (e.dataset.goatcounter = `https://${nt}.goatcounter.com/count`),
+          (e.dataset.goatcounter = `https://${St}.goatcounter.com/count`),
           (e.dataset.goatcounterSettings = JSON.stringify({ no_onload: !0 })),
-          (e.onload = () => Mt(location.hash.slice(1) || "/")),
+          (e.onload = () => Et(location.hash.slice(1) || "/")),
           document.head.appendChild(e));
       }
-      const Nt = [1, 3, 10];
-      let ot = 0;
+      const Kt = [1, 3, 10];
+      let Ct = 0;
       setInterval(() => {
         if (document.hidden) return;
-        ot++;
-        const e = Nt.find((e) => 60 * e === ot);
-        e && Mt(`stay/${e}m`, `머문 시간 ${e}분 이상`, !0);
+        Ct++;
+        const e = Kt.find((e) => 60 * e === Ct);
+        e && Et(`stay/${e}m`, `머문 시간 ${e}분 이상`, !0);
       }, 1e3);
-      const Ot = new Set(),
-        ct = (e, t) => {
-          Ot.has(e) || (Ot.add(e), Mt(e, t, !0));
+      const At = new Set(),
+        Lt = (e, t) => {
+          At.has(e) || (At.add(e), Et(e, t, !0));
         },
-        st = () => `${Ct.s.title} · ${Ct.s.eps[Ct.ep].title}`;
-      let ht = 0;
-      function rt(e) {
-        Ct &&
+        Bt = () => `${vt.s.title} · ${vt.s.eps[vt.ep].title}`;
+      let pt = 0;
+      function gt(e) {
+        vt &&
           e > 0 &&
-          ((ht += 2),
-          ht >= Math.min(30, 0.5 * e) &&
-            ct("watch/" + Ct.s.eps[Ct.ep].id, st()));
+          ((pt += 2),
+          pt >= Math.min(30, 0.5 * e) &&
+            Lt("watch/" + vt.s.eps[vt.ep].id, Bt()));
       }
-      let St = null,
-        Et = !1,
-        Kt = null,
-        Ct = null,
-        Bt = null,
-        Lt = null;
-      function At() {
+      let mt = null,
+        Pt = !1,
+        ut = null,
+        vt = null,
+        kt = null,
+        Tt = null;
+      function Yt() {
         if (window.YT || document.getElementById("ytApi")) return;
         const e = document.createElement("script");
         ((e.id = "ytApi"),
           (e.src = "https://www.youtube.com/iframe_api"),
-          (e.onerror = () => gt(A("ytLoadFail"))),
+          (e.onerror = () => yt(g("ytLoadFail"))),
           document.head.appendChild(e));
       }
-      function pt(e, t) {
-        if (!Et) return ((Kt = { id: e, start: t }), void At());
-        St.loadVideoById({ videoId: e, startSeconds: t || 0 });
+      function Ut(e, t) {
+        if (!Pt) return ((ut = { id: e, start: t }), void Yt());
+        mt.loadVideoById({ videoId: e, startSeconds: t || 0 });
       }
-      function gt(e) {
-        const t = l("#pMsg");
+      function yt(e) {
+        const t = I("#pMsg");
         ((t.textContent = e), t.classList.add("show"));
       }
-      function mt() {
-        l("#pMsg").classList.remove("show");
+      function Dt() {
+        I("#pMsg").classList.remove("show");
       }
-      function Pt(e, t) {
-        const i = E(e);
+      function Wt(e, t) {
+        const i = C(e);
         i &&
           i.eps?.length &&
           ("file:" !== location.protocol
-            ? (l("#player").classList.add("open"),
-              l("#player").setAttribute("aria-hidden", "false"),
-              (l("#player").scrollTop = 0),
+            ? (I("#player").classList.add("open"),
+              I("#player").setAttribute("aria-hidden", "false"),
+              (I("#player").scrollTop = 0),
               document.body.classList.add("lock"),
-              Ct && Ct.s === i && (Ct.order = G(i)),
-              ut(i, Math.max(0, Math.min(t, i.eps.length - 1))))
-            : alert(A("fileOpen")));
+              vt && vt.s === i && (vt.order = ee(i)),
+              Ft(i, Math.max(0, Math.min(t, i.eps.length - 1))))
+            : alert(g("fileOpen")));
       }
-      function ut(e, t) {
-        const i = Ct && Ct.s === e ? Ct.order : G(e),
+      function Ft(e, t) {
+        const i = vt && vt.s === e ? vt.order : ee(e),
           a = i.indexOf(t);
-        ((Ct = { s: e, ep: t, order: i, pos: a }), (ht = 0));
+        ((vt = { s: e, ep: t, order: i, pos: a }), (pt = 0));
         const d = e.eps[t];
-        (Mt("video/" + d.id, `${e.title} · ${d.title}`, !0),
-          wt(),
-          mt(),
-          (l("#pTitle").textContent = d.title),
-          (l("#pSeries").textContent = U(e)),
-          _t(),
-          l("#frame").classList.toggle("v", !!d.v));
-        const X = ie[e.id],
-          I =
-            X && X.ep === t && X.t > 10 && (!X.d || X.t < X.d - 15)
-              ? Math.floor(X.t)
+        (Et("video/" + d.id, `${e.title} · ${d.title}`, !0),
+          zt(),
+          Dt(),
+          (I("#pTitle").textContent = d.title),
+          (I("#pSeries").textContent = D(e)),
+          $t(),
+          I("#frame").classList.toggle("v", !!d.v));
+        const l = Me[e.id],
+          X =
+            l && l.ep === t && l.t > 10 && (!l.d || l.t < l.d - 15)
+              ? Math.floor(l.t)
               : 0;
-        (d.tt ? Ft(d.id) : (bt(), pt(d.id, I)),
-          (ie[e.id] = {
+        (d.tt ? Gt(d.id) : (xt(), Ut(d.id, X)),
+          (Me[e.id] = {
             ep: t,
-            t: I,
-            d: X && X.ep === t ? X.d : 0,
+            t: X,
+            d: l && l.ep === t ? l.d : 0,
             at: Date.now(),
           }),
-          te(ie),
-          clearInterval(Bt),
-          (Bt = setInterval(vt, 5e3)),
-          Vt(),
-          ft());
+          Ne(Me),
+          clearInterval(kt),
+          (kt = setInterval(bt, 5e3)),
+          ei(),
+          jt());
       }
-      function vt() {
-        if (!Ct || Ct.s.eps[Ct.ep]?.tt || !Et || !St.getCurrentTime) return;
-        const e = St.getCurrentTime(),
-          t = St.getDuration();
+      function bt() {
+        if (!vt || vt.s.eps[vt.ep]?.tt || !Pt || !mt.getCurrentTime) return;
+        const e = mt.getCurrentTime(),
+          t = mt.getDuration();
         t &&
-          ((ie[Ct.s.id] = { ep: Ct.ep, t: e, d: t, at: Date.now() }), te(ie));
+          ((Me[vt.s.id] = { ep: vt.ep, t: e, d: t, at: Date.now() }), Ne(Me));
       }
-      function kt(e) {
-        (e.data === YT.PlayerState.PLAYING && mt(),
-          e.data === YT.PlayerState.ENDED && (vt(), Yt()));
+      function Rt(e) {
+        (e.data === YT.PlayerState.PLAYING && Dt(),
+          e.data === YT.PlayerState.ENDED && (bt(), Ht()));
       }
-      function Yt() {
-        (Ct &&
-          Ot.has("watch/" + Ct.s.eps[Ct.ep].id) &&
-          ct("done/" + Ct.s.eps[Ct.ep].id, st()),
-          Ct && Ct.pos < Ct.order.length - 1
-            ? Ht()
-            : Ct && (delete ie[Ct.s.id], te(ie), gt(A("lastVideo"))));
+      function Ht() {
+        (vt &&
+          At.has("watch/" + vt.s.eps[vt.ep].id) &&
+          Lt("done/" + vt.s.eps[vt.ep].id, Bt()),
+          vt && vt.pos < vt.order.length - 1
+            ? Zt()
+            : vt && (delete Me[vt.s.id], Ne(Me), yt(g("lastVideo"))));
       }
       ((window.onYouTubeIframeAPIReady = () => {
-        St = new YT.Player("yt", {
+        mt = new YT.Player("yt", {
           width: "100%",
           height: "100%",
           playerVars: {
@@ -3055,107 +3844,107 @@
           },
           events: {
             onReady: () => {
-              if (((Et = !0), Kt)) {
-                const e = Kt;
-                ((Kt = null), pt(e.id, e.start));
+              if (((Pt = !0), ut)) {
+                const e = ut;
+                ((ut = null), Ut(e.id, e.start));
               }
             },
-            onStateChange: kt,
+            onStateChange: Rt,
             onError: (e) => {
               const t = e.data;
               (100 === t || 101 === t || 150 === t
-                ? gt(A("blockedSkip"), !0)
-                : gt(A("cantPlay", t)),
+                ? yt(g("blockedSkip"), !0)
+                : yt(g("cantPlay", t)),
                 (100 !== t && 101 !== t && 150 !== t) ||
-                  setTimeout(() => Rt(1, !0), 2e3));
+                  setTimeout(() => Qt(1, !0), 2e3));
             },
           },
         });
       }),
         setInterval(() => {
-          Ct &&
+          vt &&
             !document.hidden &&
-            (Ct.s.eps[Ct.ep]?.tt
-              ? yt && rt(Ut)
-              : Et && 1 === St.getPlayerState?.() && rt(St.getDuration()));
+            (vt.s.eps[vt.ep]?.tt
+              ? Jt && gt(ft)
+              : Pt && 1 === mt.getPlayerState?.() && gt(mt.getDuration()));
         }, 2e3));
-      let Tt = 0,
-        Ut = 0,
-        yt = !1;
-      const Dt =
+      let wt = 0,
+        ft = 0,
+        Jt = !1;
+      const _t =
           /iP(hone|ad|od)/.test(navigator.userAgent) ||
           ("MacIntel" === navigator.platform && navigator.maxTouchPoints > 1),
-        Wt = (e, t) =>
-          l("#tt").contentWindow?.postMessage(
+        Vt = (e, t) =>
+          I("#tt").contentWindow?.postMessage(
             { type: e, value: t ?? null, "x-tiktok-player": !0 },
             "*",
           );
-      function Ft(e) {
+      function Gt(e) {
         try {
-          St?.pauseVideo?.();
+          mt?.pauseVideo?.();
         } catch {}
         ((document.getElementById("yt").hidden = !0),
-          (l("#tt").hidden = !1),
-          clearTimeout(Tt),
-          (Tt = 0),
-          (Ut = 0),
-          (yt = !1),
-          (l("#tt").src =
+          (I("#tt").hidden = !1),
+          clearTimeout(wt),
+          (wt = 0),
+          (ft = 0),
+          (Jt = !1),
+          (I("#tt").src =
             `https://www.tiktok.com/player/v1/${e}?autoplay=1&music_info=0&description=0&rel=0&native_context_menu=0&closed_caption=0&progress_bar=1&play_button=1&volume_control=1&fullscreen_button=1&timestamp=1`));
       }
-      function bt() {
-        (l("#tt").hidden ||
-          ((l("#tt").src = "about:blank"), (l("#tt").hidden = !0)),
+      function xt() {
+        (I("#tt").hidden ||
+          ((I("#tt").src = "about:blank"), (I("#tt").hidden = !0)),
           (document.getElementById("yt").hidden = !1));
       }
-      function Ht() {
-        const e = Ct.s.eps[Ct.order[Ct.pos + 1]];
+      function Zt() {
+        const e = vt.s.eps[vt.order[vt.pos + 1]];
         let t = 5;
-        ((l("#unTitle").textContent = e.title),
-          (l("#unLabel").textContent = A("upNextIn", t)),
-          l("#upnext").classList.add("show"),
-          clearInterval(Lt),
-          (Lt = setInterval(() => {
+        ((I("#unTitle").textContent = e.title),
+          (I("#unLabel").textContent = g("upNextIn", t)),
+          I("#upnext").classList.add("show"),
+          clearInterval(Tt),
+          (Tt = setInterval(() => {
             ((t -= 1),
-              (l("#unLabel").textContent = A("upNextIn", t)),
-              t <= 0 && Rt(1));
+              (I("#unLabel").textContent = g("upNextIn", t)),
+              t <= 0 && Qt(1));
           }, 1e3)));
       }
-      function wt() {
-        (clearInterval(Lt), l("#upnext").classList.remove("show"));
+      function zt() {
+        (clearInterval(Tt), I("#upnext").classList.remove("show"));
       }
-      function Rt(e, t) {
-        if (!Ct) return;
-        const i = Ct.pos + e;
-        i < 0 || i >= Ct.order.length
-          ? t && gt(A("lastVideo"))
-          : ut(Ct.s, Ct.order[i]);
+      function Qt(e, t) {
+        if (!vt) return;
+        const i = vt.pos + e;
+        i < 0 || i >= vt.order.length
+          ? t && yt(g("lastVideo"))
+          : Ft(vt.s, vt.order[i]);
       }
-      function ft() {
-        const e = l("#player");
+      function jt() {
+        const e = I("#player");
         if (!e.classList.contains("open")) return;
         const t = matchMedia(
             "(orientation: landscape) and (max-height: 500px)",
           ).matches,
-          i = t ? 0 : l(".pbar").offsetHeight,
-          a = t ? 0 : l(".pfoot").offsetHeight,
+          i = t ? 0 : I(".pbar").offsetHeight,
+          a = t ? 0 : I(".pfoot").offsetHeight,
           d = t ? 0 : 52,
-          X = e.clientHeight,
-          I = e.clientWidth,
-          n = Math.max(180, X - i - a - d),
-          M = l("#frame").classList.contains("v"),
-          N = Math.min(
+          l = e.clientHeight,
+          X = e.clientWidth,
+          n = Math.max(180, l - i - a - d),
+          N = I("#frame").classList.contains("v"),
+          M = Math.min(
             n,
             t
-              ? 0.5 * X
-              : M
-                ? 0.45 * X
-                : I < 700
-                  ? (9 * (I - 32)) / 16
-                  : 0.42 * X,
+              ? 0.5 * l
+              : N
+                ? 0.45 * l
+                : X < 700
+                  ? (9 * (X - 32)) / 16
+                  : 0.42 * l,
           );
-        (e.style.setProperty("--sh", Math.max(N, n - e.scrollTop) + "px"),
-          (l("#pList").style.paddingTop = i + n + a + 8 + "px"));
+        (e.style.setProperty("--sh", Math.max(M, n - e.scrollTop) + "px"),
+          (I("#pList").style.paddingTop = i + n + a + 8 + "px"));
       }
       (addEventListener("message", (e) => {
         let t = "";
@@ -3164,7 +3953,7 @@
         } catch {}
         if (
           !/(^|\.)tiktok\.com$/.test(t) ||
-          e.source !== l("#tt").contentWindow
+          e.source !== I("#tt").contentWindow
         )
           return;
         let i = e.data;
@@ -3176,120 +3965,120 @@
           }
         i &&
           i["x-tiktok-player"] &&
-          ("onPlayerReady" !== i.type || Dt
-            ? "onMute" === i.type && i.value && !Dt
-              ? Wt("unMute")
+          ("onPlayerReady" !== i.type || _t
+            ? "onMute" === i.type && i.value && !_t
+              ? Vt("unMute")
               : "onStateChange" === i.type
                 ? (1 === i.value
-                    ? Dt && !Tt
-                      ? (gt(A("ttTap")), (Tt = setTimeout(mt, 4e3)))
-                      : Dt || mt()
-                    : 0 === i.value && Yt(),
-                  (yt = 1 === i.value))
+                    ? _t && !wt
+                      ? (yt(g("ttTap")), (wt = setTimeout(Dt, 4e3)))
+                      : _t || Dt()
+                    : 0 === i.value && Ht(),
+                  (Jt = 1 === i.value))
                 : "onCurrentTime" === i.type && i.value
-                  ? (Ut = i.value.duration || Ut)
+                  ? (ft = i.value.duration || ft)
                   : "onPlayerError" === i.type &&
-                    (gt(A("cantPlay", "TikTok")),
-                    setTimeout(() => Rt(1, !0), 2e3))
-            : (Wt("unMute"), Wt("play")));
+                    (yt(g("cantPlay", "TikTok")),
+                    setTimeout(() => Qt(1, !0), 2e3))
+            : (Vt("unMute"), Vt("play")));
       }),
-        (l("#unGo").onclick = () => Rt(1)),
-        (l("#unStop").onclick = wt),
-        (l("#pPrev").onclick = () => Rt(-1)),
-        (l("#pNext").onclick = () => Rt(1)));
-      let Jt = 0;
-      function _t() {
-        const { order: e, pos: t } = Ct,
+        (I("#unGo").onclick = () => Qt(1)),
+        (I("#unStop").onclick = zt),
+        (I("#pPrev").onclick = () => Qt(-1)),
+        (I("#pNext").onclick = () => Qt(1)));
+      let qt = 0;
+      function $t() {
+        const { order: e, pos: t } = vt,
           i = t <= 0,
           a = t === e.length - 1;
-        ((l("#pCount").textContent = `${t < 0 ? "–" : t + 1} / ${e.length}`),
-          (l("#pPrev").disabled = i),
-          (l("#pPrev").style.opacity = i ? 0.35 : 1),
-          (l("#pNext").disabled = a),
-          (l("#pNext").style.opacity = a ? 0.35 : 1),
-          Gt());
+        ((I("#pCount").textContent = `${t < 0 ? "–" : t + 1} / ${e.length}`),
+          (I("#pPrev").disabled = i),
+          (I("#pPrev").style.opacity = i ? 0.35 : 1),
+          (I("#pNext").disabled = a),
+          (I("#pNext").style.opacity = a ? 0.35 : 1),
+          ti());
       }
-      function Vt() {
-        if (!Ct) return;
-        const { s: e, order: t, pos: i } = Ct;
-        l("#pList").innerHTML =
-          `<div class="eps-head"><h3>${X(A("live" === e.kind || "fans" === e.kind ? "replays" : "eps"))}<span>${i < 0 ? "–" : i + 1} / ${t.length}</span></h3>\n    ${t.length > 1 ? `<button class="sort" id="pSort" title="${X(A("new" === w ? "tipNew" : "tipOld"))}">${A("new" === w ? "sortNew" : "sortOld")}</button>` : ""}</div>${_(e)}` +
-          t.map((t) => _e(e, t)).join("");
+      function ei() {
+        if (!vt) return;
+        const { s: e, order: t, pos: i } = vt;
+        I("#pList").innerHTML =
+          `<div class="eps-head"><h3>${n(g("live" === e.kind || "fans" === e.kind ? "replays" : "eps"))}<span>${i < 0 ? "–" : i + 1} / ${t.length}</span></h3>\n    ${t.length > 1 ? `<button class="sort" id="pSort" title="${n(g("new" === Z ? "tipNew" : "tipOld"))}">${g("new" === Z ? "sortNew" : "sortOld")}</button>` : ""}</div>${q(e)}` +
+          t.map((t) => $e(e, t)).join("");
       }
-      function Gt() {
-        if (!Ct) return;
-        const e = l("#pYt"),
-          t = Ct.s.eps[Ct.ep];
+      function ti() {
+        if (!vt) return;
+        const e = I("#pYt"),
+          t = vt.s.eps[vt.ep];
         if (t.tt)
           return (
             (e.href = `https://www.tiktok.com/@nmixx_official/video/${t.id}`),
             (e.title = ""),
-            void (e.innerHTML = X(A("watchOn", u("틱톡"))) + Q.ext)
+            void (e.innerHTML = n(g("watchOn", k("틱톡"))) + ae.ext)
           );
-        const i = x(Ct.s),
-          a = Math.max(0, i.indexOf(Ct.ep)),
+        const i = te(vt.s),
+          a = Math.max(0, i.indexOf(vt.ep)),
           d = i
             .slice(a)
             .slice(0, 50)
-            .map((e) => Ct.s.eps[e].id);
+            .map((e) => vt.s.eps[e].id);
         ((e.href =
           "https://www.youtube.com/watch_videos?video_ids=" + d.join(",")),
-          (e.title = A("ytTip")),
-          (e.innerHTML = X(A("watchOn", u("유튜브"))) + Q.ext));
+          (e.title = g("ytTip")),
+          (e.innerHTML = n(g("watchOn", k("유튜브"))) + ae.ext));
       }
-      function xt() {
-        (vt(),
-          clearInterval(Bt),
-          wt(),
-          mt(),
-          bt(),
-          Et && St.stopVideo(),
-          l("#player").classList.remove("open"),
-          l("#player").setAttribute("aria-hidden", "true"),
-          l("#modal").classList.contains("open") ||
+      function ii() {
+        (bt(),
+          clearInterval(kt),
+          zt(),
+          Dt(),
+          xt(),
+          Pt && mt.stopVideo(),
+          I("#player").classList.remove("open"),
+          I("#player").setAttribute("aria-hidden", "true"),
+          I("#modal").classList.contains("open") ||
             document.body.classList.remove("lock"));
-        const e = Ct && Ct.s.id;
-        ((Ct = null),
-          at(),
-          l("#modal").classList.contains("open") && e && be(E(e)));
+        const e = vt && vt.s.id;
+        ((vt = null),
+          Ot(),
+          I("#modal").classList.contains("open") && e && Ge(C(e)));
       }
-      (l("#player").addEventListener(
+      (I("#player").addEventListener(
         "scroll",
         () => {
-          (cancelAnimationFrame(Jt), (Jt = requestAnimationFrame(ft)));
+          (cancelAnimationFrame(qt), (qt = requestAnimationFrame(jt)));
         },
         { passive: !0 },
       ),
-        addEventListener("resize", ft),
-        l("#pList").addEventListener("click", (e) => {
+        addEventListener("resize", jt),
+        I("#pList").addEventListener("click", (e) => {
           const t = e.target.closest(".mchip");
           t &&
-            Ct &&
-            ((f = t.dataset.mem || null),
-            (Ct.order = G(Ct.s)),
-            (Ct.pos = Ct.order.indexOf(Ct.ep)),
-            wt(),
-            _t(),
-            Vt());
+            vt &&
+            ((Q = t.dataset.mem || null),
+            (vt.order = ee(vt.s)),
+            (vt.pos = vt.order.indexOf(vt.ep)),
+            zt(),
+            $t(),
+            ei());
         }),
-        l("#pList").addEventListener("click", (e) => {
+        I("#pList").addEventListener("click", (e) => {
           e.target.closest("#pSort") &&
-            Ct &&
-            (R("new" === w ? "old" : "new"),
-            (Ct.order = G(Ct.s)),
-            (Ct.pos = Ct.order.indexOf(Ct.ep)),
-            wt(),
-            _t(),
-            Vt());
+            vt &&
+            (z("new" === Z ? "old" : "new"),
+            (vt.order = ee(vt.s)),
+            (vt.pos = vt.order.indexOf(vt.ep)),
+            zt(),
+            $t(),
+            ei());
         }),
-        l("#pYt").addEventListener("click", () => {
+        I("#pYt").addEventListener("click", () => {
           try {
-            St?.pauseVideo?.();
+            mt?.pauseVideo?.();
           } catch {}
-          Wt("pause");
+          Vt("pause");
         }),
-        (l("#pClose").onclick = xt));
-      const Zt = {
+        (I("#pClose").onclick = ii));
+      const ai = {
           a: "intro.mp4",
           b: "intro_b.mp4",
           c: "intro_c.mp4",
@@ -3297,16 +4086,16 @@
           e: "intro_e.mp4",
           f: "intro_f.mp4",
         },
-        Qt = "e";
-      let zt = null,
-        jt = () => {};
+        di = "e";
+      let li = null,
+        Xi = () => {};
       (!(function () {
-        const e = l("#intro"),
-          t = l("#introVideo"),
+        const e = I("#intro"),
+          t = I("#introVideo"),
           i = new URLSearchParams(location.search).get("intro"),
-          a = Zt[i] ? i : Qt;
+          a = ai[i] ? i : di;
         let d = !0;
-        const X = () => {
+        const l = () => {
           if (d) return;
           ((d = !0), e.classList.add("out"));
           const i = setInterval(() => {
@@ -3318,59 +4107,59 @@
                 (t.pause(),
                 (e.hidden = !0),
                 e.classList.remove("out"),
-                l("#modal").classList.contains("open") ||
-                  l("#player").classList.contains("open") ||
+                I("#modal").classList.contains("open") ||
+                  I("#player").classList.contains("open") ||
                   document.body.classList.remove("lock")));
           }, 700);
         };
         (t.addEventListener("timeupdate", () => {
-          !d && t.duration && t.currentTime >= t.duration - 0.6 && X();
+          !d && t.duration && t.currentTime >= t.duration - 0.6 && l();
         }),
-          t.addEventListener("ended", X),
-          t.addEventListener("error", X));
-        const I = () => {
-          const e = l("#introSound");
-          ((e.querySelector("span").textContent = A(
+          t.addEventListener("ended", l),
+          t.addEventListener("error", l));
+        const X = () => {
+          const e = I("#introSound");
+          ((e.querySelector("span").textContent = g(
             t.muted ? "soundOn" : "soundOff",
           )),
             e.classList.toggle("on", !t.muted));
         };
-        zt = I;
+        li = X;
         let n = !1;
-        const M = () =>
+        const N = () =>
             t
               .play()
-              .then(I)
+              .then(X)
               .catch(() => {
-                ((t.muted = n = !0), I(), t.play().catch(() => {}));
+                ((t.muted = n = !0), X(), t.play().catch(() => {}));
               }),
-          N = (e) => {
+          M = (e) => {
             !n ||
               d ||
               e.target.closest?.("button") ||
               ((n = !1),
               (t.muted = !1),
               (t.volume = 1),
-              I(),
+              X(),
               t.play().catch(() => {}));
           };
-        (e.addEventListener("pointerdown", N),
+        (e.addEventListener("pointerdown", M),
           document.addEventListener("keydown", (e) => {
-            "Escape" !== e.key && N(e);
+            "Escape" !== e.key && M(e);
           }),
-          (l("#introSound").onclick = () => {
+          (I("#introSound").onclick = () => {
             ((n = !1),
               (t.muted = !t.muted),
               t.muted || (t.volume = 1),
-              I(),
+              X(),
               t.play().catch(() => {}));
           }),
-          (l("#introSkip").onclick = X),
+          (I("#introSkip").onclick = l),
           document.addEventListener("keydown", (e) => {
-            "Escape" === e.key && X();
+            "Escape" === e.key && l();
           }),
-          (jt = () => {
-            (t.getAttribute("src") !== Zt[a] && (t.src = Zt[a]),
+          (Xi = () => {
+            (t.getAttribute("src") !== ai[a] && (t.src = ai[a]),
               (d = !1),
               e.classList.remove("out"),
               (e.hidden = !1),
@@ -3378,14 +4167,14 @@
               (t.currentTime = 0),
               (t.muted = !1),
               (t.volume = 1),
-              I(),
+              X(),
               document.hidden
                 ? document.addEventListener("visibilitychange", function e() {
                     document.hidden ||
                       (document.removeEventListener("visibilitychange", e),
-                      M());
+                      N());
                   })
-                : M());
+                : N());
           }));
         let o = !1;
         try {
@@ -3396,21 +4185,21 @@
           (o || matchMedia("(prefers-reduced-motion: reduce)").matches)
         )
           return (t.removeAttribute("src"), void t.load());
-        Zt[i] &&
-          l("#introSkip").insertAdjacentHTML(
+        ai[i] &&
+          I("#introSkip").insertAdjacentHTML(
             "beforebegin",
             `<button disabled style="opacity:.8">예시 ${i.toUpperCase()}</button>`,
           );
         try {
           sessionStorage.setItem("nmixx-intro", "1");
         } catch {}
-        jt();
+        Xi();
       })(),
         document.addEventListener("click", (e) => {
           const t = e.target.closest("[data-intro]");
-          t && ("A" !== t.tagName && e.preventDefault(), jt());
+          t && ("A" !== t.tagName && e.preventDefault(), Xi());
         }),
-        D());
+        F());
     </script>
   </body>
 </html>

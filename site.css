@@ -889,6 +889,38 @@ div.lock span {
   color: var(--muted);
   font-size: 14px;
 }
+.page-head p .gap {
+  margin-left: 14px;
+}
+.linknote {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin: 14px var(--gutter) 4px;
+  padding: 14px 16px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+}
+.linknote svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  color: var(--accent);
+}
+.linknote b {
+  display: block;
+  font-size: 16px;
+  font-weight: 800;
+}
+.linknote span {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted);
+}
 .sec {
   margin-top: 26px;
 }
@@ -1135,6 +1167,47 @@ div.lock span {
 }
 .ep.now {
   background: #222;
+}
+.ep .t.nsw,
+.s-hero.nsw,
+.thumb.nsw {
+  background: linear-gradient(135deg, #1f2b55 0, #3b3478 55%, #6a3f7c 100%);
+}
+.s-hero.nsw .ph {
+  background: 0 0;
+}
+.ep .t .badge.ntag {
+  top: 5px;
+  left: 5px;
+  padding: 1px 5px;
+  font-size: 10px;
+}
+.ep .t .badge.ntag.pc {
+  background: #2f6fd6;
+}
+.ep .t .badge.ntag.m {
+  background: #1f9d74;
+}
+.ep.two .t-link {
+  display: block;
+}
+.ep.two:hover .t .pi {
+  opacity: 1;
+}
+.ep .nlinks {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+.ep .nlinks a {
+  padding: 3px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--text, #fff);
+}
+.ep .nlinks a:hover {
+  background: #333;
 }
 .player {
   position: fixed;
