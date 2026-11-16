@@ -42,7 +42,7 @@ def fans_id(tier):
 
 def fans_title(tier):
     """Korean title the page shows (it translates it itself); used for search in add.html."""
-    return "팬즈 라이브 · " + re.sub(r"^NSWER (\d+)(st|nd|rd|th)$", r"NSWER \1기", tier)
+    return "팬즈 라이브 (" + re.sub(r"^NSWER (\d+)(st|nd|rd|th)$", r"NSWER \1기", tier) + ")"
 
 
 def era_slug(era):
@@ -133,7 +133,7 @@ def legacy_episode(vid, v, in_series):
 
 
 def member_names(codes, members):
-    return "·".join(members[c] for c in codes)
+    return ", ".join(members[c] for c in codes)
 
 
 def build_legacy(albums, members, videos, playlists):
@@ -169,9 +169,11 @@ def build_legacy(albums, members, videos, playlists):
     tiktoks = sorted(tiktoks, key=lambda x: x[1]["date"])
     fans = sorted(fan_lives, key=lambda x: x[1]["date"], reverse=True)
     return {
-        "ALBUMS": [{"name": a["name"], "date": a["date"]} for a in reversed(albums)],  # page wants newest first
+        "ALBUMS": [{"name": a["name"], "date": a["date"], **({"jp": 1} if a.get("japan") else {})}
+                   for a in reversed(albums)],  # page wants newest first
         "PLAYLISTS": out_playlists,
         "FAN_LIVES": [{"id": vid, "title": v["title"], "date": v["date"],
+                       **({"at": v["time"]} if "time" in v else {}),
                        "member": member_names(v.get("members", []), members),
                        "only": tier, "thumb": v["thumb"]} for vid, v, tier in fans],
         "TIKTOKS": [{"id": vid, "title": v["title"], "date": v["date"], "era": era}

@@ -1,11 +1,12 @@
 """Convert the legacy data arrays into the data/ format and check the round trip.
 
 Usage:
-  python3 scripts/import_legacy.py --html path/to/upstream/index.html
+  python3 scripts/import_legacy.py --html path/to/upstream/index.html [--page]
   python3 scripts/import_legacy.py --js data/albums.js data/playlists/live.js ...
 
 The result is written to data/ (replacing it); review it with `git diff data/`.
-Env: NODE_CMD (default "node").
+--page also replaces index.html and site.css with upstream's page code.
+Env: NODE_CMD (default "node"), PRETTIER_CMD (default "npx --yes prettier@3.9.10 --write").
 """
 
 import argparse
@@ -40,6 +41,7 @@ for (const [name, test] of Object.entries(kinds)) {
   });
   if (hits.length !== 1) throw new Error(name + ": found " + hits.length + " candidate arrays");
   out[name] = globalThis.__vars[hits[0]];
+  out.__var_names = { ...(out.__var_names || {}), [hits[0]]: name };
 }
 process.stdout.write(JSON.stringify(out));
 """
@@ -53,13 +55,19 @@ def run_node(js):
     return json.loads(r.stdout)
 
 
-def read_from_html(path):
-    html = open(path, encoding="utf-8").read()
+def data_block(html):
+    """Start and end of the minified page's data declarations (`e=[{name:…}],t=[…],…`)."""
     m = re.search(r"const (\w+)=\[\{name:", html)
     end = re.search(r",\w+=\w+=>document\.querySelector\(\w+\)", html[m.start():]) if m else None
     if not m or not end:
-        sys.exit("could not find the data block in " + path)
-    block = html[m.start() + len("const "):m.start() + end.start()]
+        sys.exit("could not find the data block in the page")
+    return m.start() + len("const "), m.start() + end.start()
+
+
+def read_from_html(path):
+    html = open(path, encoding="utf-8").read()
+    start, end = data_block(html)
+    block = html[start:end]
     js = ("const vm = require('vm'); const ctx = {}; vm.createContext(ctx);"
           f"vm.runInContext({json.dumps('var ' + block + ';')}, ctx);"
           "globalThis.__vars = ctx;" + CLASSIFY)
@@ -79,7 +87,7 @@ def stable_id(playlist):
 
 
 def codes(member_string):
-    return [KO_TO_CODE[n] for n in member_string.split("·")] if member_string else []
+    return [KO_TO_CODE[n] for n in re.split(r"·|, ", member_string)] if member_string else []
 
 
 def convert(legacy):
@@ -94,8 +102,9 @@ def convert(legacy):
 
     tiers = {}
     for f in legacy["FAN_LIVES"]:
-        check_fields(f, {"id", "title", "date", "member", "only", "thumb"}, "fan live")
+        check_fields(f, {"id", "title", "date", "at", "member", "only", "thumb"}, "fan live")
         put(f["id"], {"source": "fans", "title": f["title"], "date": f["date"],
+                      **({"time": f["at"]} if "at" in f else {}),
                       "members": codes(f["member"]), "thumb": f["thumb"]})
         tiers.setdefault(f["only"], []).append(f["id"])
     for t in legacy["TIKTOKS"]:
@@ -161,7 +170,10 @@ def convert(legacy):
         playlists.append({"id": nd.fans_id(tier), "kind": nd.FANS, "title": nd.fans_title(tier),
                           "tier": tier, "videos": ids[::-1]})
 
-    albums = [{"name": a["name"], "date": a["date"]} for a in reversed(legacy["ALBUMS"])]  # oldest first
+    for a in legacy["ALBUMS"]:
+        check_fields(a, {"name", "date", "jp"}, "album")
+    albums = [{"name": a["name"], "date": a["date"], **({"japan": True} if a.get("jp") else {})}
+              for a in reversed(legacy["ALBUMS"])]  # oldest first
     ids = [p["id"] for p in playlists]
     if len(set(ids)) != len(ids):
         raise ValueError("playlist ids collide after renaming era ids")
@@ -173,6 +185,47 @@ def check_fields(item, allowed, what):
     extra = set(item) - allowed
     if extra:
         raise ValueError(f"{what} {item.get('id', item.get('name'))}: unknown fields {sorted(extra)}")
+
+
+def split_top_level(code):
+    """Split `a=[…],b={…}` at the commas outside brackets and strings."""
+    parts, depth, quote, start, i = [], 0, None, 0, 0
+    while i < len(code):
+        c = code[i]
+        if quote:
+            if c == "\\":
+                i += 1
+            elif c == quote:
+                quote = None
+        elif c in "\"'`":
+            quote = c
+        elif c in "[{(":
+            depth += 1
+        elif c in "]})":
+            depth -= 1
+        elif c == "," and depth == 0:
+            parts.append(code[start:i])
+            start = i + 1
+        i += 1
+    return parts + [code[start:]]
+
+
+def write_page(path, var_names):
+    """Upstream's page in our layout: styles in site.css, data arrays loaded from data/bundle.js."""
+    html = open(path, encoding="utf-8").read()
+    style = re.search(r"<style>(.*?)</style>", html, re.S)
+    css = style.group(1)
+    html = html[:style.start()] + '<link rel="stylesheet" href="site.css" />' + html[style.end():]
+    start, end = data_block(html)
+    decls = [d.split("=", 1) for d in split_top_level(html[start:end])]
+    block = ",".join(f"{var}={var_names[var]}" if var in var_names else f"{var}={value}" for var, value in decls)
+    html = html[:start] + block + html[end:]
+    script = html.index("<script>", html.index('href="site.css"'))
+    html = html[:script] + '<script src="data/bundle.js"></script>' + html[script:]
+    (nd.ROOT / "index.html").write_text(html, encoding="utf-8")
+    (nd.ROOT / "site.css").write_text(css, encoding="utf-8")
+    prettier = shlex.split(os.environ.get("PRETTIER_CMD", "npx --yes prettier@3.9.10 --write"))
+    subprocess.run(prettier + ["index.html", "site.css"], cwd=nd.ROOT, check=True, stdout=subprocess.DEVNULL)
 
 
 def comparable(legacy):
@@ -189,9 +242,14 @@ def main():
     src = ap.add_mutually_exclusive_group(required=True)
     src.add_argument("--html")
     src.add_argument("--js", nargs="+")
+    ap.add_argument("--page", action="store_true",
+                    help="with --html: also replace index.html and site.css with upstream's page (needs Prettier)")
     args = ap.parse_args()
+    if args.page and not args.html:
+        ap.error("--page needs --html")
 
     legacy = read_from_html(args.html) if args.html else read_from_js(args.js)
+    var_names = legacy.pop("__var_names", {})
     data = convert(legacy)
     rebuilt = nd.build_legacy(*data)
     if comparable(rebuilt) != comparable(legacy):
@@ -200,6 +258,8 @@ def main():
                 print(f"round trip differs in {name}", file=sys.stderr)
         sys.exit(1)
     nd.save(*data)
+    if args.page:
+        write_page(args.html, var_names)
     albums, members, videos, playlists = data
     print(f"imported {len(albums)} albums, {len(playlists)} playlists, {len(videos)} videos; round trip exact")
 

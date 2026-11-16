@@ -80,6 +80,7 @@ TVING_ID = re.compile(r"tving\.com/(?:player|contents)/(E\d+)")
 FANS_ID = re.compile(r"app\.fans/.*?/media/([A-Za-z0-9]+)")
 NETFLIX_ID = re.compile(r"netflix\.com/(?:[a-z]{2}(?:-[a-z]{2})?/)?(title|watch)/(\d+)")
 DATE = re.compile(r"(\d{4})\s*[-./]\s*(\d{1,2})\s*[-./]\s*(\d{1,2})\.?")
+TIME = re.compile(r"(?:(.+?)\s+)?(\d{1,2}):(\d{2})")  # "16:22" or "<date> 16:22"; FANS start time
 
 
 class InputError(Exception):
@@ -154,14 +155,15 @@ def form_spec(data):
         "kindLabels": {k: {"ko": ko, "en": en} for k, (ko, en) in KIND_LABELS.items()},
         "issueTitle": {"video": "[새 영상] ", "playlist": "[새 재생목록] "},
         "series": nd.SERIES,
-        "latestShorts": next((p["id"] for p in playlists if p["kind"] == "shorts" and p.get("era") == albums[-1]["name"]), ""),
+        "latestShorts": next((p["id"] for p in playlists if p["kind"] == "shorts"
+                              and p.get("era") == next(a["name"] for a in reversed(albums) if not a.get("japan"))), ""),
         "allowed": {k: sorted(allowed_sources(k)) for k in (nd.SERIES, "shorts", nd.FANS, "playlist")},
         "fansKind": nd.FANS,
         "needsTitle": ["tiktok", "fans", *nd.SOURCE_LABELS], "needsThumb": ["wavve", "netflix", "fans"],
         "autoDate": ["tiktok"],
         "sourceNames": SOURCE_NAMES,
         "patterns": {"youtube": YOUTUBE_ID.pattern, "tiktok": TIKTOK_ID.pattern, "wavve": WAVVE_ID.pattern,
-                     "tving": TVING_ID.pattern, "netflix": NETFLIX_ID.pattern, "fans": FANS_ID.pattern,
+                     "tving": TVING_ID.pattern, "netflix": NETFLIX_ID.pattern, "fans": FANS_ID.pattern, "time": TIME.pattern,
                      "date": DATE.pattern},
         "videoIds": ids, "targets": tgs,
     }
@@ -238,10 +240,12 @@ def header(name, about, title, intro_ko, intro_en):
 
 LINKS_KO = ("한 줄에 영상 하나: `링크 | 제목 | 날짜 | 썸네일`. 유튜브는 `링크 | 날짜` (제목 자동, 날짜는 한국 시간 업로드 날짜). "
             "틱톡은 `링크 | 제목` (날짜 자동). 티빙은 `링크 | 제목 | 날짜` (썸네일 자동). "
-            "웨이브·넷플릭스·팬즈는 `링크 | 제목 | 날짜 | 썸네일` (썸네일은 이미지 주소나 유튜브 링크).")
+            "웨이브·넷플릭스·팬즈는 `링크 | 제목 | 날짜 | 썸네일` (썸네일은 이미지 주소나 유튜브 링크). "
+            "팬즈는 시작 시각도 쓸 수 있습니다 (선택, 예: `2026-11-11 16:22`).")
 LINKS_EN = ("One video per line: `link | title | date | thumbnail`. YouTube: `link | date` (title automatic; the upload date in Korea time). "
             "TikTok: `link | title` (date automatic). TVING: `link | title | date` (thumbnail automatic). "
-            "Wavve, Netflix, FANS: `link | title | date | thumbnail` (an image URL or a YouTube link).")
+            "Wavve, Netflix, FANS: `link | title | date | thumbnail` (an image URL or a YouTube link). "
+            "FANS may also give the start time (optional, e.g. `2026-11-11 16:22`).")
 LINKS_EXAMPLE = ("https://youtu.be/abc123def45 | 2026-11-05\n"
                  "https://www.wavve.com/player/vod?contentid=… | 988회 · 특집 | 2026-11-04 | https://image.wavve.com/….jpg")
 DATE_KO = "날짜가 없는 링크 모두에 쓰입니다 (한국 시간, 예: 2026-11-05). 비워 두면 링크마다 날짜가 필요합니다 (틱톡은 자동)."
@@ -382,6 +386,14 @@ def parse_links(text, fallback_date):
         item = {"source": source, "id": vid, "url": url, "date": fallback_date, "title": "",
                 "thumb": "", "short": "/shorts/" in link}
         for extra in filter(None, extras):
+            t = TIME.fullmatch(extra)
+            if t and (t.group(1) is None or DATE.fullmatch(t.group(1))):
+                if int(t.group(2)) > 23 or int(t.group(3)) > 59:
+                    raise InputError(f"없는 시각입니다: `{extra}`", f"Invalid time: `{extra}`")
+                item["time"] = f"{int(t.group(2)):02}:{t.group(3)}"
+                extra = t.group(1)
+                if not extra:
+                    continue
             if DATE.fullmatch(extra):
                 item["date"] = parse_date(extra)
             elif re.match(r"^https?://", extra):
@@ -455,6 +467,11 @@ def new_video(item, *, playlist_channel, member, vertical):
     source = item["source"]
     name = SOURCE_NAMES[source]
     v = {"source": source, "title": item["title"], "date": resolve_date(item)}
+    if item.get("time"):
+        if source != "fans":
+            raise InputError(f"시각은 팬즈 라이브에만 씁니다: `{item['id']}`",
+                             f"A time is only for FANS lives: `{item['id']}`")
+        v["time"] = item["time"]
     if source == "youtube":
         yt_title, yt_channel = youtube_info(item["id"])
         v["title"] = v["title"] or yt_title

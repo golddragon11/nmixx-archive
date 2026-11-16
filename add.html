@@ -179,7 +179,7 @@ const TEXT = {
       + "<tr><td>틱톡</td><td><code>링크 | 제목</code></td><td>날짜</td></tr>"
       + "<tr><td>티빙</td><td><code>링크 | 제목 | 날짜</code></td><td>썸네일</td></tr>"
       + "<tr><td>웨이브, 넷플릭스</td><td><code>링크 | 제목 | 날짜 | 썸네일</code></td><td>—</td></tr>"
-      + "<tr><td>팬즈</td><td><code>링크 | 제목 | 날짜 | 썸네일</code> + 멤버</td><td>—</td></tr></table>"
+      + "<tr><td>팬즈</td><td><code>링크 | 제목 | 날짜 시각 | 썸네일</code> + 멤버 (시각은 선택, 예: 2026-11-11 16:22)</td><td>—</td></tr></table>"
       + "<p class='hint'>날짜는 2026-11-04 형식, 한국 시간 기준 (유튜브는 업로드 날짜). 썸네일은 이미지 주소 (웨이브·팬즈는 이미지를 우클릭해 '이미지 주소 복사') 나 유튜브 링크 (그 영상의 썸네일). 순서가 바뀌어도 알아서 구분합니다.</p>",
     member: "멤버", memberHint: "솔로 시리즈와 팬즈 라이브는 멤버가 필요합니다. 여러 멤버 영상은 유닛 시리즈에 넣으세요.",
     fansMemberHint: "팬즈 라이브는 멤버가 필요합니다", fansTierHint: "멤버십 기수 (예: NSWER 5th)", yearHint: "연도 (예: 2027)",
@@ -197,7 +197,8 @@ const TEXT = {
     pickMember: "멤버를 고르세요 (솔로 시리즈·팬즈 라이브)",
     badDateField: "날짜 형식을 확인하세요", needPlaylistTitle: "재생목록 제목을 넣으세요",
     linksToFix: (n) => `링크 ${n}개를 고쳐야 합니다`, more: (n) => `+${n}`,
-    unsupported: "지원하지 않는 링크", invalidDate: (d) => `없는 날짜: ${d}`,
+    unsupported: "지원하지 않는 링크", invalidDate: (d) => `없는 날짜: ${d}`, invalidTime: (d) => `없는 시각: ${d}`,
+    timeFans: "시각은 팬즈 라이브에만 씁니다",
     wrongSource: (s) => `${s} 영상은 이 재생목록에 넣을 수 없음`, twice: "같은 영상이 두 번",
     inPlaylist: (n) => `이미 '${n}'에 있음`,
     existing: "이미 있는 영상 — 저장된 제목·날짜를 그대로 씀", needTitle: "제목 필요 ( | 제목 )",
@@ -220,7 +221,7 @@ const TEXT = {
       + "<tr><td>TikTok</td><td><code>link | title</code></td><td>date</td></tr>"
       + "<tr><td>TVING</td><td><code>link | title | date</code></td><td>thumbnail</td></tr>"
       + "<tr><td>Wavve, Netflix</td><td><code>link | title | date | thumbnail</code></td><td>—</td></tr>"
-      + "<tr><td>FANS</td><td><code>link | title | date | thumbnail</code> + member</td><td>—</td></tr></table>"
+      + "<tr><td>FANS</td><td><code>link | title | date time | thumbnail</code> + member (time optional, e.g. 2026-11-11 16:22)</td><td>—</td></tr></table>"
       + "<p class='hint'>Dates look like 2026-11-04, in Korea time (for YouTube, the upload date). A thumbnail is an image URL (on Wavve or FANS, right-click the image → “Copy image address”) or a YouTube link (its thumbnail is used). Parts are recognised even if the order differs.</p>",
     member: "Member", memberHint: "The solo series and FANS lives need a member. Videos with several members go into a unit series.",
     fansMemberHint: "FANS lives need a member", fansTierHint: "The membership tier (e.g. NSWER 5th)", yearHint: "The year (e.g. 2027)",
@@ -238,7 +239,8 @@ const TEXT = {
     pickMember: "Pick a member (solo series, FANS lives)",
     badDateField: "Check the date", needPlaylistTitle: "Enter a playlist title",
     linksToFix: (n) => `${n} link(s) need fixing`, more: (n) => `+${n}`,
-    unsupported: "Unsupported link", invalidDate: (d) => `Invalid date: ${d}`,
+    unsupported: "Unsupported link", invalidDate: (d) => `Invalid date: ${d}`, invalidTime: (d) => `Invalid time: ${d}`,
+    timeFans: "A time is only for FANS lives",
     wrongSource: (s) => `${s} videos cannot go into this playlist`, twice: "Listed twice",
     inPlaylist: (n) => `Already in '${n}'`,
     existing: "Existing video — its stored title and date are reused", needTitle: "Title required ( | title )",
@@ -289,6 +291,7 @@ const MAX_URL = 7000;  // GitHub rejects very long URLs; longer issues are copie
 const norm = (s) => s.normalize("NFKC").toLowerCase().replace(/[\s\p{P}\p{S}_]+/gu, "");
 const re = Object.fromEntries(Object.entries(F.patterns).map(([k, p]) => [k, new RegExp(p)]));
 const dateRe = new RegExp("^(?:" + F.patterns.date + ")$");
+const timeRe = new RegExp("^(?:" + F.patterns.time + ")$");
 const allIds = new Set(F.videoIds);
 const noMember = F.memberChoices[0].value;
 let mode = "video", targets = [];
@@ -377,13 +380,21 @@ function checkLinks(text, { allowed, inTarget, formDate }) {
     const v = identify(link);
     if (!v) { bad(t("unsupported")); return out; }
     const name = F.sourceNames[v.source];
-    let date = "", title = "", thumb = "";
-    for (const x of extras) {
+    let date = "", title = "", thumb = "", time = "";
+    for (let x of extras) {
+      const tm = x.match(timeRe);
+      if (tm && (tm[1] === undefined || dateRe.test(tm[1]))) {
+        time = tm[2].padStart(2, "0") + ":" + tm[3];
+        if (+tm[2] > 23 || +tm[3] > 59) bad(t("invalidTime", x));
+        x = tm[1] || "";
+        if (!x) continue;
+      }
       if (dateRe.test(x)) { date = realDate(x); if (!date) bad(t("invalidDate", x)); }
       else if (/^https?:\/\//.test(x)) thumb = x;
       else title = x;
     }
-    out.head = [name, v.id, date, title].filter(Boolean).join(" · ");
+    out.head = [name, v.id, date, time, title].filter(Boolean).join(" · ");
+    if (time && v.source !== "fans") bad(t("timeFans"));
     if (!allowed.includes(v.source)) bad(t("wrongSource", name));
     if (v.id && seen.has(v.id)) bad(t("twice"));
     if (v.id) seen.add(v.id);

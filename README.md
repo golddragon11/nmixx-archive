@@ -37,7 +37,7 @@ No code editing needed — everything happens on github.com, also from a phone.
    | TikTok | `링크 \| 제목` | 날짜 (영상 id에서) / date (from the id) | 쇼츠 재생목록, 쇼츠 시리즈 / Shorts playlists, Shorts series |
    | TVING | `링크 \| 제목 \| 날짜` | 썸네일 / thumbnail | 재생목록 / playlists |
    | Wavve, Netflix | `링크 \| 제목 \| 날짜 \| 썸네일` | — | 재생목록 / playlists |
-   | FANS | `링크 \| 제목 \| 날짜 \| 썸네일` + 멤버 / member | — | 팬즈 라이브 기수 / FANS tier playlists |
+   | FANS | `링크 \| 제목 \| 날짜 시각 \| 썸네일` + 멤버 / member (시각은 선택 / time optional: `2026-11-11 16:22`) | — | 팬즈 라이브 기수 / FANS tier playlists |
 
    썸네일은 이미지 주소 (웨이브·팬즈는 이미지 우클릭 → '이미지 주소 복사') 나 유튜브 링크 (그 영상의 썸네일). 칸 순서가 바뀌어도 알아서 구분합니다.
    **모든 링크에 같은 날짜** 칸은 날짜가 없는 줄 모두에 그 날짜를 씁니다 — 같은 날 올라온 영상을 여러 개 넣을 때 편합니다.
@@ -112,11 +112,15 @@ The original site publishes a single generated `index.html`. To take its data:
 ```sh
 git fetch upstream
 git show upstream/main:index.html > /tmp/upstream.html
-NODE_CMD=node python3 scripts/import_legacy.py --html /tmp/upstream.html   # needs Node
-git diff --stat data/                                                       # review, then commit
+python3 scripts/import_legacy.py --html /tmp/upstream.html --page   # needs Node and Prettier (npx)
+python3 scripts/validate.py && python3 scripts/add_video.py sync-form
+git diff --stat                                                     # review, then commit
 ```
 
 The importer replaces `data/` with upstream's data (renaming era playlist ids to album names) and
-refuses to write anything unless converting back reproduces upstream exactly. Changes to
-upstream's page code have to be copied into `index.html` by hand, and changes to its inline
-`<style>` into `site.css`.
+refuses to write anything unless converting back reproduces upstream exactly. `--page` also
+regenerates `index.html` and `site.css` from upstream's page: its `<style>` becomes `site.css`, its
+data arrays are replaced by the names `data/bundle.js` defines, and both files are formatted with
+Prettier 3.9.10 (`PRETTIER_CMD` overrides the command). So `index.html` must not be edited by hand:
+a sync overwrites it. A new data field upstream makes the importer stop with "unknown fields";
+add it to the format (importer, `build_legacy`, validator, docs) before syncing.

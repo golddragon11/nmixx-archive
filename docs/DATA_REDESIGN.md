@@ -36,6 +36,7 @@ The data mirrors the arrays an external page generator wrote into `index.html`:
 ```
 data/
   albums.json                     [{ "name": "AD MARE", "date": "2022-02-22" }, …]  oldest first; append new albums
+                                  ("japan": true marks a Japan-channel era, legacy `jp`: it never claims dates)
   members.json                    { "HAEWON": "해원", "LILY": "릴리", …, "NMIXX": "NMIXX" }
   videos/<year>.json              { "<video id>": { video }, … }  by year of `date`
   playlists/order.json            [ "<playlist id>", … ]  page order
@@ -56,6 +57,7 @@ data/
 |---|---|---|
 | `source` | `youtube`, `tiktok`, `wavve`, `tving`, `netflix`, `fans` | `tt`, `via`, list membership |
 | `title`, `date` | Required. Date is `YYYY-MM-DD` | same |
+| `time` | Start time `HH:MM` (Korea time); FANS lives only, optional | `at` (fan lives) |
 | `channel` | Channel label shown for this video; absent = the playlist's | `ch` |
 | `vertical` | Vertical video | `v` (playlists only) |
 | `embeddable: false` | Opens on YouTube instead of playing inline | `x` |
@@ -91,11 +93,11 @@ arrays, so the page code is unchanged. Per-list rules:
 
 | Legacy list | Built from | Video fields emitted |
 |---|---|---|
-| `ALBUMS` | `albums.json`, reversed (newest first) | `name`, `date` |
+| `ALBUMS` | `albums.json`, reversed (newest first) | `name`, `date`, `jp` |
 | `PLAYLISTS` | playlists except `series`, in `order.json` order | `id title date` + `ch` + `v` + `x` + `link img via` |
-| `TIKTOK_SERIES` | `series` playlists | `id title date` + `tt` (TikTok) + `m` (single member) |
+| `TIKTOK_SERIES` | `series` playlists (`member` = names joined by `, `) | `id title date` + `tt` (TikTok) + `m` (single member) |
 | `TIKTOKS` | TikToks in `shorts` playlists, oldest first, `era` = the playlist's | `id title date era` |
-| `FAN_LIVES` | videos of `fans` playlists, newest first, `only` = the playlist's `tier` | `id title date member only thumb` |
+| `FAN_LIVES` | videos of `fans` playlists, newest first, `only` = the playlist's `tier` | `id title date at member only thumb` |
 
 Local preview: `python3 scripts/build.py && python3 -m http.server`.
 `.github/workflows/pages.yml` builds and deploys on every push to `main`

@@ -2,6 +2,7 @@
 
 import datetime
 import json
+import re
 import sys
 
 import nmixx_data as nd
@@ -33,6 +34,8 @@ def validate(albums, members, videos, playlists, check_files=True):
     for a in albums:
         if not valid_date(a.get("date")):
             err(f"album {a.get('name')}: bad date {a.get('date')!r}")
+        if a.get("japan") not in (None, True):
+            err(f"album {a.get('name')}: japan must be true or absent")
 
     ids = [p["id"] for p in playlists]
     if len(set(ids)) != len(ids):
@@ -79,6 +82,8 @@ def validate(albums, members, videos, playlists, check_files=True):
             err(f"{where}: missing title")
         if not valid_date(v.get("date")):
             err(f"{where}: bad date {v.get('date')!r}")
+        if "time" in v and not re.fullmatch(r"([01]\d|2[0-3]):[0-5]\d", str(v["time"])):
+            err(f"{where}: bad time {v['time']!r} (HH:MM, Korea time)")
         for code in v.get("members", []):
             if code not in members:
                 err(f"{where}: unknown member {code!r}")
